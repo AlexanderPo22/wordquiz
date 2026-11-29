@@ -44,6 +44,62 @@
   var MODE_ORDER = ['adjacent', 'any', 'find'];
 
   /*
+   * Режимы, которые появятся позже. Их видно на странице настроек, но выбрать
+   * и запустить нельзя: карточка неактивна и объясняет, что будет дальше.
+   * Эти режимы никогда не попадают в настройки — normalize сюда не пускает.
+   */
+  var FUTURE_MODES = {
+    learn: {
+      title: 'Выучить слова',
+      hint: 'Режим появится в будущем: слова с переводом будут показываться по одному, ' +
+        'а игра предложит их вспомнить и повторить.',
+      badge: 'Скоро',
+      note: 'В разработке: запуск станет доступен позже.'
+    }
+  };
+  var FUTURE_MODE_ORDER = ['learn'];
+
+  /*
+   * Часть речи для слов игры. Словарь хранит у каждого слова набор пометок
+   * (n — существительное, v — глагол, a — прилагательное, r — наречие),
+   * а настройка решает, какие слова попадают на поле и засчитываются.
+   * any — любые слова, включая те, у которых пометки нет.
+   */
+  var PARTS_OF_SPEECH = {
+    any: {
+      title: 'Любые',
+      short: 'любые слова',
+      hint: 'На поле попадают любые слова словаря, включая имена и слова без пометки части речи.',
+      codes: null
+    },
+    noun: {
+      title: 'Существительное',
+      short: 'существительные',
+      hint: 'Только имена существительные: предметы, люди, места и явления.',
+      codes: ['n']
+    },
+    verb: {
+      title: 'Глагол',
+      short: 'глаголы',
+      hint: 'Только глаголы: действия и состояния.',
+      codes: ['v']
+    },
+    adjective: {
+      title: 'Прилагательное',
+      short: 'прилагательные',
+      hint: 'Только прилагательные: какие бывают предметы и люди.',
+      codes: ['a']
+    },
+    adverb: {
+      title: 'Наречие',
+      short: 'наречия',
+      hint: 'Только наречия: как, когда и где происходит действие.',
+      codes: ['r']
+    }
+  };
+  var POS_ORDER = ['any', 'noun', 'verb', 'adjective', 'adverb'];
+
+  /*
    * Уровни сложности — готовые наборы настроек.
    * Любое значение потом можно поправить вручную в блоке «Дополнительно».
    */
@@ -90,6 +146,7 @@
     showHint: true,
     fillMode: 'dictionary', // 'dictionary' — на поле раскладываются слова словаря, 'random' — чистый случай
     seedWords: 8,
+    partOfSpeech: 'any', // какие слова участвуют в игре: см. PARTS_OF_SPEECH
     points: { 3: 1, 4: 2, 5: 3, 6: 5, 7: 7, 8: 10 }
   };
 
@@ -144,6 +201,10 @@
     out.showHint = src.showHint === undefined ? DEFAULTS.showHint : !!src.showHint;
     out.fillMode = src.fillMode === 'random' ? 'random' : 'dictionary';
     out.mode = Object.prototype.hasOwnProperty.call(MODES, src.mode) ? src.mode : DEFAULTS.mode;
+    // режимы «скоро» в настройки не попадают: их ещё нельзя запустить
+    out.partOfSpeech = Object.prototype.hasOwnProperty.call(PARTS_OF_SPEECH, src.partOfSpeech)
+      ? src.partOfSpeech
+      : DEFAULTS.partOfSpeech;
     out.difficulty = Object.prototype.hasOwnProperty.call(DIFFICULTIES, src.difficulty)
       ? src.difficulty
       : DEFAULTS.difficulty;
@@ -232,6 +293,57 @@
     return (item ? item.title : DIFFICULTIES[DEFAULTS.difficulty].title);
   }
 
+  /** Название выбранной части речи: «Любые», «Существительное» и т. д. */
+  function posTitle(pos) {
+    var item = PARTS_OF_SPEECH[pos];
+    return (item ? item.title : PARTS_OF_SPEECH[DEFAULTS.partOfSpeech].title);
+  }
+
+  /** Короткое описание: «любые слова», «глаголы» — для сводок и подсказок. */
+  function posShort(pos) {
+    var item = PARTS_OF_SPEECH[pos];
+    return (item ? item.short : PARTS_OF_SPEECH[DEFAULTS.partOfSpeech].short);
+  }
+
+  /** Коды частей речи из словаря, которые подходят под выбор; null — любые. */
+  function posCodes(pos) {
+    var item = PARTS_OF_SPEECH[pos];
+    return (item && item.codes) ? item.codes.slice() : null;
+  }
+
+  /** Подходит ли слово под выбранную часть речи. */
+  function matchesPos(word, pos) {
+    var codes = posCodes(pos);
+    if (!codes) return true;
+    var dict = root.Dictionary;
+    if (!dict || typeof dict.tagsOf !== 'function') return true;
+    var tags = dict.tagsOf(word);
+    for (var i = 0; i < codes.length; i++) {
+      if (tags.indexOf(codes[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  /** Сколько слов словаря подходит под часть речи — для подписи на странице настроек. */
+  function countWordsForPos(pos) {
+    var dict = root.Dictionary;
+    if (!dict || !Array.isArray(dict.words)) return 0;
+    var codes = posCodes(pos);
+    if (!codes) return dict.words.length;
+    if (typeof dict.withPos !== 'function') return 0;
+    var seen = Object.create(null);
+    var total = 0;
+    for (var i = 0; i < codes.length; i++) {
+      var list = dict.withPos(codes[i]);
+      for (var j = 0; j < list.length; j++) {
+        if (seen[list[j]] === true) continue;
+        seen[list[j]] = true;
+        total++;
+      }
+    }
+    return total;
+  }
+
   /** Применяет готовый набор уровня сложности, остальные настройки не трогает. */
   function applyDifficulty(settings, level) {
     var preset = DIFFICULTIES[level];
@@ -281,6 +393,11 @@
       ? root.Util.formatTime(s.findSeconds) + ' +' + s.findBonus + ' с'
       : root.Util.formatTime(s.roundSeconds);
     return modeTitle(s.mode) + ' · ' + level + ' · ' + s.rows + '×' + s.cols + ' · ' + clock;
+  }
+
+  /** Строка о части речи для сводок: «Любые (все слова)», «Глагол (глаголы)». */
+  function describePos(pos) {
+    return posTitle(pos) + ' (' + posShort(pos) + ')';
   }
 
   /* ---------- Пресеты ---------- */
@@ -390,6 +507,10 @@
     DEFAULT_POINTS: DEFAULT_POINTS,
     MODES: MODES,
     MODE_ORDER: MODE_ORDER,
+    FUTURE_MODES: FUTURE_MODES,
+    FUTURE_MODE_ORDER: FUTURE_MODE_ORDER,
+    PARTS_OF_SPEECH: PARTS_OF_SPEECH,
+    POS_ORDER: POS_ORDER,
     DIFFICULTIES: DIFFICULTIES,
     DIFFICULTY_ORDER: DIFFICULTY_ORDER,
     PRESETS_KEY: PRESETS_KEY,
@@ -406,6 +527,12 @@
     fromQuery: fromQuery,
     modeTitle: modeTitle,
     difficultyTitle: difficultyTitle,
+    posTitle: posTitle,
+    posShort: posShort,
+    posCodes: posCodes,
+    matchesPos: matchesPos,
+    countWordsForPos: countWordsForPos,
+    describePos: describePos,
     applyDifficulty: applyDifficulty,
     describeDifficulty: describeDifficulty,
     matchesDifficulty: matchesDifficulty,

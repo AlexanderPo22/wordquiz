@@ -43,6 +43,12 @@
   --shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.05), 0 12px 26px rgba(16, 24, 40, 0.07);
   --shadow-dialog: 0 24px 60px rgba(16, 24, 40, 0.25);
   --shadow-logo: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 6px 14px rgba(47, 109, 246, 0.28);
+
+  /* Шрифт для букв игры и слов: в нём строчная l с хвостиком, а у i точка —
+     поэтому I и L (и их строчные i и l) нельзя перепутать. Первым идёт
+     «морнилинный» запасной вариант: перечисленные семейства есть в Windows,
+     macOS, Android и у Linux с типовыми шрифтами. */
+  --letter-font: "Segoe UI", "SF Pro Text", "Roboto", "Noto Sans", "Verdana", "DejaVu Sans", "Liberation Sans", "Arial", sans-serif;
 }
 
 /* Тёмная тема: те же роли цветов, только значения темнее.
@@ -215,6 +221,46 @@ a:hover { text-decoration: underline; }
 .preset-option { padding: 10px 12px; }
 .preset-option .option-title { font-size: 15px; }
 
+/* ---------- Часть речи ---------- */
+
+.pos-options { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.pos-option { padding: 10px 12px; }
+.pos-option .option-title { font-size: 15px; }
+
+/* Режим «Скоро»: карточку видно, но она не выбирается */
+.mode-option-future {
+  position: relative;
+  border-style: dashed;
+  background: var(--surface-3);
+  color: var(--muted-2);
+  cursor: not-allowed;
+  overflow: hidden;
+}
+
+.mode-option-future:hover { border-color: var(--line); }
+
+/* У будущего режима длинное пояснение, и в ряду он выше остальных карточек.
+   Прижимаем карточки к верху, чтобы соседние не вытягивались под его высоту:
+   ряд остаётся ровным, а пояснение целиком читается. */
+.options.mode-options { align-items: start; }
+
+.mode-option-future .option-title { color: var(--muted); }
+.mode-option-future .option-hint { color: var(--muted-2); }
+
+.option-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
 .option-caption {
   color: var(--muted);
   font-size: 12px;
@@ -379,7 +425,10 @@ button:disabled { color: var(--muted-2); background: var(--surface-3); cursor: d
   box-shadow: var(--shadow);
   font-size: clamp(13px, 3.2vw, 22px);
   font-weight: 600;
-  text-transform: uppercase;
+  /* Буквы игры — строчные: заглавные I и L почти неразличимы, строчные i и l — нет.
+     Шрифт — из семейств, где строчная l с хвостиком и точка у i. */
+  text-transform: lowercase;
+  font-family: var(--letter-font);
   cursor: pointer;
   touch-action: manipulation;
   transition: background 0.12s, border-color 0.12s, opacity 0.12s, transform 0.08s;
@@ -522,12 +571,26 @@ button:disabled { color: var(--muted-2); background: var(--surface-3); cursor: d
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
+  /* Строчные буквы: I и L в верхнем регистре слишком похожи друг на друга */
+  text-transform: lowercase;
+  font-family: var(--letter-font);
   color: var(--accent);
   overflow-wrap: break-word;
 }
 
 .target-hint { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+
+/* Перевод загаданного слова: спокойная строка под самим словом */
+.target-translation {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  overflow-wrap: break-word;
+}
+
+.target-translation[hidden] { display: none; }
+.target-translation.appear { animation: bonus-in 0.7s ease-out both; }
 
 /* Эпичное появление: слово влетает, панель подсвечивается полосой */
 .target-word.appear { animation: target-in 0.62s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
@@ -635,7 +698,9 @@ button:disabled { color: var(--muted-2); background: var(--surface-3); cursor: d
   font-size: 22px;
   font-weight: 700;
   letter-spacing: 2px;
-  text-transform: uppercase;
+  /* Набранное слово — тоже строчными: буквы i и l видно однозначно */
+  text-transform: lowercase;
+  font-family: var(--letter-font);
   overflow-wrap: break-word;
 }
 
@@ -683,13 +748,34 @@ button:disabled { color: var(--muted-2); background: var(--surface-3); cursor: d
   gap: 12px;
   padding: 6px 12px;
   border-bottom: 1px solid var(--line);
-  text-transform: uppercase;
+  /* Слова в списке — строчными: i и l различимы, а перевод и так без регистра */
+  text-transform: lowercase;
+  font-family: var(--letter-font);
   font-size: 14px;
 }
 
 .found-list li:last-child { border-bottom: none; }
 .found-list li:nth-child(odd) { background: var(--surface); }
 .found-list li > span:last-child { color: var(--muted); text-transform: none; }
+
+/* Слово и его перевод: перевод — тише и без верхнего регистра */
+.found-list .found-word {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.found-list .found-translation {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.found-list .found-points { white-space: nowrap; }
 
 .found-list li.fresh { animation: fresh-row 1s ease-out; }
 
@@ -754,6 +840,9 @@ button:disabled { color: var(--muted-2); background: var(--surface-3); cursor: d
 .results-table th, .results-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; overflow-wrap: break-word; }
 .results-table th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
 .results-table td.num, .results-table th.num { text-align: right; }
+/* Слова в итогах — строчными: заглавные I и L там тоже путались */
+.results-table td:first-child { text-transform: lowercase; font-family: var(--letter-font); }
+.results-table td.translation { color: var(--muted); font-size: 13px; }
 
 /* ---------- Мелкие элементы оформления ---------- */
 

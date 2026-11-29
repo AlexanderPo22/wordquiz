@@ -1,25 +1,88 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="paper-bg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Настройки — собери слова</title>
+<title>The Daily Word — Настройки</title>
+<!--
+  Газетный вариант страницы настроек.
+  Открывается по ссылке /newspaper/ (или newspaper/index.html).
+  Это копия обычных настроек: разметка и скрипты те же, отличается только
+  оформление (css/newspaper.css и несколько дополнительных элементов).
+  Основной дизайн сайта эта папка не трогает.
+-->
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/newspaper.css">
 <script src="js/theme.js"></script>
 <script src="js/sound.js"></script>
 </head>
-<body>
-<div class="page">
+<body class="paper">
 
-  <header class="topbar">
+<!-- marquee:start -->
+<!-- Бегущие строки на фоне: полосы под 35°, соседние едут в разные стороны.
+     Текст в каждой полосе повторён дважды — на этом и держится бесшовный цикл.
+     Здесь лежит один цикл фраз; сколько полос нужно, зависит от размера окна,
+     поэтому лента достраивается скриптом внизу страницы (см. newspaper-marquee).
+     aria-hidden: это оформление, читать его не нужно. -->
+<div class="paper-marquee" aria-hidden="true">
+  <div class="marquee-row"><div class="marquee-run"><span>The Daily Word</span><span>Выпуск для настроек</span><span>Лондон, редакция</span><span>Соберите слова</span><span>Одно слово в день</span><span>Кроссворд утреннего выпуска</span></div><div class="marquee-run"><span>The Daily Word</span><span>Выпуск для настроек</span><span>Лондон, редакция</span><span>Соберите слова</span><span>Одно слово в день</span><span>Кроссворд утреннего выпуска</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>Словарь английского языка</span><span>Поле из букв</span><span>Очки за длину слова</span><span>Скорость и внимание</span><span>Каждое слово на счёт</span></div><div class="marquee-run"><span>Словарь английского языка</span><span>Поле из букв</span><span>Очки за длину слова</span><span>Скорость и внимание</span><span>Каждое слово на счёт</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>Часть речи</span><span>Существительное</span><span>Глагол</span><span>Прилагательное</span><span>Наречие</span><span>Перевод</span></div><div class="marquee-run"><span>Часть речи</span><span>Существительное</span><span>Глагол</span><span>Прилагательное</span><span>Наречие</span><span>Перевод</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>Три уровня сложности</span><span>Три пресета</span><span>Поле от 4 до 10</span><span>Время раунда</span><span>Настройки применяются сразу</span></div><div class="marquee-run"><span>Три уровня сложности</span><span>Три пресета</span><span>Поле от 4 до 10</span><span>Время раунда</span><span>Настройки применяются сразу</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>Режим «Рядом»</span><span>Режим «Любые»</span><span>Режим «Найди слово»</span><span>Режим «Выучить слова» — скоро</span></div><div class="marquee-run"><span>Режим «Рядом»</span><span>Режим «Любые»</span><span>Режим «Найди слово»</span><span>Режим «Выучить слова» — скоро</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>The Daily Word</span><span>Цена: одно слово</span><span>Печатается в Лондоне</span><span>Специальный выпуск</span><span>Крупным шрифтом</span></div><div class="marquee-run"><span>The Daily Word</span><span>Цена: одно слово</span><span>Печатается в Лондоне</span><span>Специальный выпуск</span><span>Крупным шрифтом</span></div></div>
+</div>
+<script>
+  /* Достраивает ленту полос, пока она не закроет весь слой фона. */
+  (function () {
+    var layer = document.querySelector(".paper-marquee");
+    if (!layer) return;
+    var originals = Array.prototype.slice.call(layer.children);
+    if (!originals.length) return;
+    function fill() {
+      /* offsetHeight, а не getBoundingClientRect: слой повёрнут на 35°,
+         и прямоугольник описывает повёрнутый слой целиком. */
+      var rowHeight = originals[0].offsetHeight;
+      if (!rowHeight) return;
+      /* Полосы должны закрыть слой ЦЕЛИКОМ по его собственной высоте.
+         Слой больше окна (250vmax), поэтому полос нужно много. */
+      var need = Math.ceil(layer.offsetHeight / rowHeight) + 2;
+      var index = 0;
+      var guard = need * 3;
+      while (layer.children.length < need && index < guard) {
+        layer.appendChild(originals[index % originals.length].cloneNode(true));
+        index++;
+      }
+    }
+    fill();
+    window.addEventListener("resize", fill);
+  })();
+</script>
+<!-- marquee:end -->
+
+<div class="paper-sheet">
+  <header class="masthead">
+    <p class="masthead-top" aria-hidden="true">
+      <span>VOL. I · № 1</span>
+      <span>Лондон, пятница</span>
+      <span>Цена: одно слово</span>
+    </p>
+    <h1 class="masthead-title">The Daily Word</h1>
+    <p class="masthead-sub">Тренировка словарного запаса английского языка</p>
+    <p class="masthead-rule" aria-hidden="true"><span></span><span></span><span></span></p>
+  </header>
+
+  <div class="paper-bar">
     <div class="brand">
-      <span class="logo" aria-hidden="true">Aa</span>
+      <span class="logo logo-paper" aria-hidden="true">Aa</span>
       <div>
-        <h1>Собери слова</h1>
-        <p class="sub">Тренировка словарного запаса английского языка</p>
+        <h2 class="brand-title">Собери слова</h2>
+        <p class="sub">Редакция «Ежедневное слово» — выпуск для настроек</p>
       </div>
     </div>
     <div class="buttons">
+      <!-- Переход к прежнему оформлению: оно живёт в папке old/ -->
+      <a class="btn paper-old-link" href="old/index.html" id="btn-old">Старая версия</a>
       <button type="button" id="btn-theme" class="theme-toggle" title="Включить тёмную тему" aria-label="Тёмная тема">
         <span class="theme-toggle-icon" id="theme-icon" aria-hidden="true">☀️</span>
         <span class="theme-toggle-text" id="theme-text">Тёмная тема</span>
@@ -29,36 +92,57 @@
         <span class="sound-toggle-text" id="sound-text">Звук</span>
       </button>
     </div>
-  </header>
+  </div>
 
-  <div class="columns">
+  <!-- Подводка идёт во всю ширину листа, как передовица: так под ней не остаётся
+       пустой колонки, а сам текст читается в две колонки. -->
+  <div class="paper-lead">
 
-    <form id="settings-form" class="settings" autocomplete="off">
+    <p class="dateline">Лондон, редакция — специальный выпуск</p>
+    <h2 class="headline">Соберите слова, как в старом кросворде утренней газеты</h2>
+    <p class="standfirst">
+      Режим ведёт вас по полю букв: выбирайте клетки, собирайте слова и получайте
+      очки — как за решение классического кроссворда. Настройки газеты действуют
+      сразу, без отдельной кнопки «Сохранить».
+    </p>
 
-      <section class="panel">
-        <h2>Режим</h2>
+  </div>
+
+  <div class="paper-columns">
+
+    <form id="settings-form" class="settings paper-settings" autocomplete="off">
+
+      <section class="panel paper-panel">
+        <h2 class="paper-section">Режим</h2>
+        <!-- Подпись режима нужна скрипту страницы, поэтому элемент на месте;
+             в газете её роль играют сами карточки, см. .paper-settings #mode-hint -->
         <p class="hint" id="mode-hint">Слово собирается цепочкой: каждая следующая буква — из соседней клетки.</p>
         <div class="options mode-options">
           <label class="option mode-option selected" id="mode-option-adjacent" data-mode="adjacent">
             <input type="radio" name="mode" id="mode-adjacent" value="adjacent" checked>
             <span class="option-title">Рядом</span>
-            <span class="option-hint">Буквы подряд, только из соседних клеток.</span>
+            <span class="option-hint">Соседние клетки.</span>
           </label>
           <label class="option mode-option" id="mode-option-any" data-mode="any">
             <input type="radio" name="mode" id="mode-any" value="any">
             <span class="option-title">Любые</span>
-            <span class="option-hint">Любые буквы поля в любом порядке.</span>
+            <span class="option-hint">Любые буквы поля.</span>
           </label>
           <label class="option mode-option" id="mode-option-find" data-mode="find">
             <input type="radio" name="mode" id="mode-find" value="find">
             <span class="option-title">Найди слово</span>
-            <span class="option-hint">Слово загадано: ищите его буквы по всему полю на время.</span>
+            <span class="option-hint">Загаданное слово на время.</span>
+          </label>
+          <label class="option mode-option mode-option-future" id="mode-option-learn" data-mode="learn" aria-disabled="true" title="Режим появится в будущем">
+            <input type="radio" name="mode" id="mode-learn" value="learn" disabled>
+            <span class="option-title">Выучить слова <span class="option-badge" id="mode-learn-badge">Скоро</span></span>
+            <span class="option-hint" id="mode-learn-hint">Появится в будущем.</span>
           </label>
         </div>
       </section>
 
-      <section class="panel">
-        <h2>Сложность</h2>
+      <section class="panel paper-panel">
+        <h2 class="paper-section">Сложность</h2>
         <div class="options level-options">
           <label class="option level-option" id="level-option-easy" data-level="easy">
             <input type="radio" name="difficulty" id="level-easy" value="easy">
@@ -76,8 +160,8 @@
         <p class="hint" id="level-summary">…</p>
       </section>
 
-      <section class="panel">
-        <h2>Пресеты</h2>
+      <section class="panel paper-panel">
+        <h2 class="paper-section">Пресеты</h2>
         <div class="options preset-options">
           <label class="option preset-option selected" id="preset-option-1" data-preset="0">
             <input type="radio" name="preset" id="preset-1" value="0" checked>
@@ -101,7 +185,40 @@
         </p>
       </section>
 
-      <details class="panel advanced" id="advanced">
+      <section class="panel paper-panel" id="pos-panel">
+        <h2 class="paper-section">Часть речи</h2>
+        <p class="hint" id="pos-hint">На поле попадают любые слова словаря, включая имена и слова без пометки части речи.</p>
+        <div class="options pos-options" role="radiogroup" aria-label="Часть речи слов в игре">
+          <label class="option pos-option selected" id="pos-option-any" data-pos="any">
+            <input type="radio" name="partOfSpeech" id="pos-any" value="any" checked>
+            <span class="option-title">Любые</span>
+            <span class="option-hint">Все слова словаря.</span>
+          </label>
+          <label class="option pos-option" id="pos-option-noun" data-pos="noun">
+            <input type="radio" name="partOfSpeech" id="pos-noun" value="noun">
+            <span class="option-title">Существительное</span>
+            <span class="option-hint">Предметы, люди, места.</span>
+          </label>
+          <label class="option pos-option" id="pos-option-verb" data-pos="verb">
+            <input type="radio" name="partOfSpeech" id="pos-verb" value="verb">
+            <span class="option-title">Глагол</span>
+            <span class="option-hint">Действия и состояния.</span>
+          </label>
+          <label class="option pos-option" id="pos-option-adjective" data-pos="adjective">
+            <input type="radio" name="partOfSpeech" id="pos-adjective" value="adjective">
+            <span class="option-title">Прилагательное</span>
+            <span class="option-hint">Признаки предметов.</span>
+          </label>
+          <label class="option pos-option" id="pos-option-adverb" data-pos="adverb">
+            <input type="radio" name="partOfSpeech" id="pos-adverb" value="adverb">
+            <span class="option-title">Наречие</span>
+            <span class="option-hint">Как и когда происходит действие.</span>
+          </label>
+        </div>
+        <p class="hint" id="pos-summary">…</p>
+      </section>
+
+      <details class="panel paper-panel advanced" id="advanced">
         <summary>Дополнительно</summary>
 
         <div class="field" id="round-field">
@@ -189,7 +306,7 @@
         </div>
       </details>
 
-      <div class="buttons" id="actions">
+      <div class="buttons card-buttons" id="actions">
         <button type="button" id="btn-play" class="primary">Играть</button>
         <button type="button" id="btn-save">💾 Сохранить в пресет 1</button>
         <button type="button" id="btn-random">🎲 Случайно</button>
@@ -198,23 +315,32 @@
       <div class="status" id="status"></div>
     </form>
 
-    <aside>
-      <section class="panel">
-        <h2>Предпросмотр поля</h2>
+    <aside class="paper-aside">
+      <section class="panel paper-panel">
+        <h2 class="paper-section">Предпросмотр поля</h2>
         <div class="board preview" id="preview-board"></div>
         <p class="hint" id="preview-info">…</p>
         <button type="button" id="btn-preview" class="small">Обновить</button>
       </section>
 
-      <section class="panel">
-        <h2>Правила</h2>
+      <section class="panel paper-panel">
+        <h2 class="paper-section">Правила</h2>
         <div id="rules-summary" class="rules"></div>
+      </section>
+
+      <section class="paper-quote" aria-hidden="true">
+        <p>«Слово, найденное сегодня, остаётся с вами и завтра».</p>
+        <p class="paper-quote-sign">— отдел просвещения</p>
       </section>
     </aside>
 
   </div>
 
-  <div class="page-foot" id="page-foot" aria-hidden="true"><span></span><span></span><span></span></div>
+  <footer class="paper-foot">
+    <span aria-hidden="true">◆</span>
+    <span>The Daily Word · выпуск настроек · <a class="paper-link-main" href="old/index.html">← старая версия сайта</a></span>
+    <span aria-hidden="true">◆</span>
+  </footer>
 </div>
 
 <script src="js/util.js"></script>
@@ -223,5 +349,36 @@
 <script src="js/game-core.js"></script>
 <script src="js/game-state.js"></script>
 <script src="js/settings-page.js"></script>
+<script>
+  /*
+   * Короткое описание будущего режима — только для газетной версии.
+   * Точный принцип работы режимов ещё не задан, поэтому в описаниях нет ничего,
+   * кроме уже написанного смысла, сжатого до одной строки.
+   *
+   * settings-page.js выставляет текст карточки из общих настроек при загрузке,
+   * поэтому короткую строку нужно возвращать после каждого обновления, а не один раз.
+   */
+  (function () {
+    var SHORT_LEARN = 'Появится в будущем.';
+
+    function shorten() {
+      var learn = document.getElementById('mode-learn-hint');
+      if (learn && learn.textContent.trim() !== SHORT_LEARN) learn.textContent = SHORT_LEARN;
+    }
+
+    shorten();
+
+    var form = document.getElementById('settings-form');
+    if (form) {
+      // settings-page.js пишет подписи в обработчиках формы — ждём их и правим после
+      form.addEventListener('change', function () { setTimeout(shorten, 0); }, true);
+      form.addEventListener('input', function () { setTimeout(shorten, 0); }, true);
+      form.addEventListener('click', function () { setTimeout(shorten, 0); }, true);
+    }
+
+    var badge = document.getElementById('mode-learn-badge');
+    if (badge) badge.textContent = 'Скоро';
+  })();
+</script>
 </body>
 </html>

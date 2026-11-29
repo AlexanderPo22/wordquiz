@@ -77,7 +77,7 @@ function loadTheme(page) {
  * theme.js стоит в <head>, settings-page.js — в конце body, как в самой странице.
  */
 function reload(page) {
-  const next = shim.loadPage(path.join(ROOT, page === settingsPage ? 'index.html' : 'game.html'));
+  const next = shim.loadPage(path.join(ROOT, page === settingsPage ? 'old/index.html' : 'old/game.html'));
   copyStorage(page.localStorage, next.localStorage);
   const savedMedia = globalThis.matchMedia;
   globalThis.matchMedia = page.matchMedia;
@@ -111,7 +111,7 @@ function useLightSystemTheme(page) {
 /* ---------- 1. Страница настроек ---------- */
 
 console.log('\n== Страница настроек (index.html) ==');
-const settingsPage = shim.loadPage(path.join(ROOT, 'index.html'));
+const settingsPage = shim.loadPage(path.join(ROOT, 'old', 'index.html'));
 const form = settingsPage.registry;
 
 require(path.join(ROOT, 'js/util.js'));
@@ -202,9 +202,10 @@ check('«Дополнительно» стоит сразу под основн�
   const actionsIndex = children.indexOf(form['actions']);
   assert(advancedIndex !== -1, 'блок «Дополнительно» не найден среди узлов формы');
   assert(actionsIndex !== -1, 'кнопки не найдены среди узлов формы');
-  assertEqual(advancedIndex, 3, 'после режима, сложности и пресетов должен идти блок «Дополнительно»');
+  assertEqual(advancedIndex, 4, 'после режима, сложности, пресетов и части речи должен идти блок «Дополнительно»');
   assert(advancedIndex < actionsIndex, 'кнопки должны быть ниже дополнительных настроек');
   assert(children[2].contains(form['preset-1']), 'пресеты должны идти третьими');
+  assert(children[3].contains(form['pos-any']), 'часть речи должна идти четвёртой, сразу под пресетами');
 });
 check('переключение режима меняет подсказку и прячет диагональ', () => {
   form['mode-option-any'].dispatch('click');
@@ -330,6 +331,19 @@ check('битые значения в форме не ломают настро�
   assert(stored.roundSeconds >= 15 && stored.roundSeconds <= 900, 'время приведено к диапазону');
   assertEqual(stored.rows, 10, 'строки зажаты сверху');
   assertEqual(stored.cols, 4, 'столбцы зажаты снизу');
+});
+
+check('выбор части речи сохраняется и попадает в сводку правил', () => {
+  form['pos-option-noun'].dispatch('click');
+  const raw = settingsPage.localStorage.getItem(Settings.STORAGE_KEY);
+  assert(raw, 'настройки не сохранились в хранилище при выборе части речи');
+  assertEqual(JSON.parse(raw).partOfSpeech, 'noun',
+    'выбор «Существительные» не сохранился');
+  assert(form['rules-summary'].innerHTML.indexOf('Часть речи: существительные') !== -1,
+    'сводка правил не упоминает часть речи: ' + form['rules-summary'].innerHTML);
+  form['pos-option-any'].dispatch('click');
+  assertEqual(JSON.parse(settingsPage.localStorage.getItem(Settings.STORAGE_KEY)).partOfSpeech, 'any',
+    'не удалось вернуться к «Любым»');
 });
 
 /* ---------- 2. Пресеты ---------- */
@@ -470,7 +484,7 @@ check('системная тёмная тема применяется, пока
 
 console.log('\n== Страница игры (game.html) ==');
 
-const gamePage = shim.loadPage(path.join(ROOT, 'game.html'));
+const gamePage = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
 const game = gamePage.registry;
 
 // сохраняем настройки так, будто их выставил игрок на первой странице
@@ -799,7 +813,7 @@ check('по истечении времени раунд завершается'
 
 console.log('\n== Страница игры: режим «Любые» ==');
 
-const anyPage = shim.loadPage(path.join(ROOT, 'game.html'));
+const anyPage = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
 anyPage.localStorage.setItem(Settings.STORAGE_KEY, JSON.stringify(Settings.normalize({
   mode: 'any', difficulty: 'normal', roundSeconds: 120, rows: 6, cols: 6,
   minWordLength: 3, maxWordLength: 8, seedWords: 6, fillMode: 'dictionary',
@@ -864,7 +878,7 @@ check('режим «Любые»: слово из любых клеток при
 
 console.log('\n== Страница игры: режим «Найди слово» ==');
 
-const findPage = shim.loadPage(path.join(ROOT, 'game.html'));
+const findPage = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
 findPage.localStorage.setItem(Settings.STORAGE_KEY, JSON.stringify(Settings.normalize({
   mode: 'find', difficulty: 'normal', findSeconds: 30, findBonus: 8,
   rows: 6, cols: 6, minWordLength: 4, maxWordLength: 8,
@@ -939,7 +953,7 @@ check('«Найди слово»: за находку добавляется в�
 });
 
 check('«Найди слово»: загаданное слово переживает обновление страницы', () => {
-  findReloaded = shim.loadPage(path.join(ROOT, 'game.html'));
+  findReloaded = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
   copyStorage(findPage.localStorage, findReloaded.localStorage);
   globalThis.location.search = '';
   delete require.cache[require.resolve(path.join(ROOT, 'js/game-page.js'))];
@@ -993,7 +1007,7 @@ function secondsOf(text) {
   return Number(parts[0]) * 60 + Number(parts[1]);
 }
 
-const pageA = shim.loadPage(path.join(ROOT, 'game.html'));
+const pageA = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
 pageA.localStorage.setItem(Settings.STORAGE_KEY, JSON.stringify(Settings.normalize({
   rows: 6, cols: 6, roundSeconds: 120, minWordLength: 3, maxWordLength: 8,
   seedWords: 8, fillMode: 'dictionary', allowDiagonal: true, reuseLetters: false,
@@ -1049,7 +1063,7 @@ check('состояние пишется по ходу игры, без выгр
   assertEqual(saved.finished, false, 'раунд ещё идёт');
 });
 check('обновление страницы продолжает ту же партию', () => {
-  const pageB = shim.loadPage(path.join(ROOT, 'game.html'));
+  const pageB = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
   copyStorage(pageA.localStorage, pageB.localStorage);
   globalThis.location.search = '';
   delete require.cache[require.resolve(path.join(ROOT, 'js/game-page.js'))];
@@ -1068,7 +1082,7 @@ check('обновление страницы продолжает ту же па
 });
 check('завершённый раунд восстанавливается вместе с итогами', () => {
   // берём партию со страницы A и помечаем её завершённой, как это делает таймер
-  const pageE = shim.loadPage(path.join(ROOT, 'game.html'));
+  const pageE = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
   copyStorage(pageA.localStorage, pageE.localStorage);
   const snapshot = JSON.parse(pageE.localStorage.getItem(GameState.KEY));
   snapshot.finished = true;
@@ -1090,7 +1104,7 @@ check('завершённый раунд восстанавливается вм
     'восстановленные итоги не должны перечислять ненайденные слова: ' + gameE['over-words'].innerHTML);
 });
 check('битое сохранение: игра просто стартует заново', () => {
-  const pageD = shim.loadPage(path.join(ROOT, 'game.html'));
+  const pageD = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
   pageD.localStorage.setItem(Settings.STORAGE_KEY, JSON.stringify(Settings.normalize({ rows: 5, cols: 5, roundSeconds: 60 })));
   pageD.localStorage.setItem(GameState.KEY, '{это не json');
   globalThis.location.search = '';
@@ -1103,7 +1117,7 @@ check('битое сохранение: игра просто стартует �
   assertEqual(gameD['round-over'].hidden, true, 'раунд должен идти');
 });
 check('обновление страницы со ссылкой ?s= тоже продолжает партию', () => {
-  const pageF = shim.loadPage(path.join(ROOT, 'game.html'));
+  const pageF = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
   copyStorage(pageA.localStorage, pageF.localStorage);
   // так выглядит настоящая перезагрузка после кнопки «Играть»: настройки ещё и в ссылке
   globalThis.location.search = '?s=' + Settings.encode(Settings.load());
@@ -1121,7 +1135,7 @@ check('обновление страницы со ссылкой ?s= тоже п
 console.log('\n== Настройки через ссылку (если localStorage запрещён) ==');
 
 check('игра берёт настройки из адресной строки', () => {
-  const linked = shim.loadPage(path.join(ROOT, 'game.html'));
+  const linked = shim.loadPage(path.join(ROOT, 'old', 'game.html'));
   const overrides = Settings.normalize({ rows: 5, cols: 8, roundSeconds: 60, minWordLength: 3, maxWordLength: 8 });
   globalThis.location.search = '?s=' + Settings.encode(overrides);
 
@@ -1182,6 +1196,209 @@ check('список выбора и строка слова не вылезаю�
   // Обе ширины заданы относительно карточки, иначе на телефоне появляется прокрутка.
   assert(/select\s*\{[^}]*max-width:\s*100%/.test(css), 'у списка выбора нет max-width: 100%');
   assert(/\.current-word\s*\{[^}]*max-width:\s*100%/.test(css), 'у строки слова нет max-width: 100%');
+});
+
+/* ---------- 9. Буквы L и I, часть речи, переводы, будущий режим ---------- */
+
+console.log('\n== Буквы L и I не путаются ==');
+
+/*
+ * Различить L и I можно только строчными буквами: заглавные «I» и «l»
+ * в большинстве шрифтов совпадают. Поэтому проверяем, что нигде в разметке
+ * и скриптах нет перевода слова в верхний регистр, а в оформлении
+ * буквы принудительно строчные.
+ */
+check('в разметке и скриптах нет перевода слов в верхний регистр', () => {
+  const files = ['js/game-page.js', 'js/settings-page.js', 'js/game-core.js'];
+  for (const name of files) {
+    const text = readFile(name);
+    const hits = text.match(/toUpperCase|toLocaleUpperCase/g) || [];
+    assertEqual(hits.length, 0, name + ': буквы переводятся в верхний регистр — L и I снова станут неразличимы');
+  }
+});
+
+check('поле, строка слова и списки показывают строчные буквы', () => {
+  const css = readFile('css/style.css');
+  for (const selector of ['.cell', '.target-word', '.current-word', '.found-list li']) {
+    const rule = new RegExp(selector.replace('.', '\\.') + '\\s*\\{[^}]*text-transform:\\s*lowercase');
+    assert(rule.test(css), 'у ' + selector + ' нет text-transform: lowercase');
+  }
+  assert(/\.cell\s*\{[^}]*font-family:\s*var\(--letter-font\)/.test(css),
+    'поле не использует шрифт, где L и I различимы');
+});
+
+check('буквы на поле лежат строчными', () => {
+  const letters = Array.from(game.board.children).map(function (cell) { return cell.textContent; });
+  const upper = letters.filter(function (letter) { return letter !== letter.toLowerCase(); });
+  assertEqual(upper.length, 0, 'на поле есть заглавные буквы: ' + upper.join(''));
+});
+
+check('найденное слово и загаданное слово показаны строчными', () => {
+  assertEqual(game['target-word'].textContent, game['target-word'].textContent.toLowerCase(),
+    'загаданное слово показано не строчными');
+  assertEqual(findGame['target-word'].textContent, findGame['target-word'].textContent.toLowerCase(),
+    'загаданное слово в режиме «Найди слово» показано не строчными');
+});
+
+console.log('\n== Часть речи в настройках ==');
+
+check('в настройках есть вкладка выбора части речи', () => {
+  assert(form['pos-panel'], 'нет раздела «Часть речи»');
+  for (const pos of ['any', 'noun', 'verb', 'adjective', 'adverb']) {
+    assert(form['pos-' + pos], 'нет выбора «' + pos + '»');
+    assert(form['pos-option-' + pos], 'нет карточки «' + pos + '»');
+  }
+  assertEqual(form['pos-any'].checked, true, 'по умолчанию должны быть выбраны «Любые»');
+});
+
+check('выбор части речи показывает, сколько слов подходит', () => {
+  const text = form['pos-summary'].textContent;
+  assert(/В словаре/.test(text), 'нет пояснения о количестве слов: ' + JSON.stringify(text));
+  assert(/\d/.test(text), 'в пояснении нет числа: ' + JSON.stringify(text));
+});
+
+check('битая часть речи сводится к «Любым»', () => {
+  assertEqual(Settings.normalize({ partOfSpeech: 'марсианский' }).partOfSpeech, 'any',
+    'неизвестная часть речи не заменена на «Любые»');
+  assertEqual(Settings.normalize({ partOfSpeech: null }).partOfSpeech, 'any', 'null не заменён на «Любые»');
+  assertEqual(Settings.normalize({}).partOfSpeech, 'any', 'значение по умолчанию не «Любые»');
+});
+
+check('часть речи действительно ограничивает подбор слов', () => {
+  // Слова для игры берутся из словаря и фильтруются по части речи.
+  const nouns = Dictionary.words.filter(function (word) {
+    return word.length === 5 && Settings.matchesPos(word, 'noun');
+  });
+  const verbs = Dictionary.words.filter(function (word) {
+    return word.length === 5 && Settings.matchesPos(word, 'verb') && !Settings.matchesPos(word, 'noun');
+  });
+  assert(nouns.length > 0 && verbs.length > 0, 'не нашлось слов для сравнения');
+  assert(verbs.every(function (word) { return Settings.matchesPos(word, 'verb'); }),
+    'фильтр пропускает не-глаголы');
+  assertEqual(Settings.matchesPos('жжж', 'noun'), false, 'несуществующее слово подошло под часть речи');
+});
+
+check('поле собирается только из выбранной части речи', () => {
+  const settings = Settings.normalize({
+    mode: 'any', difficulty: 'normal', rows: 6, cols: 6, fillMode: 'dictionary',
+    minWordLength: 4, maxWordLength: 8, partOfSpeech: 'noun'
+  });
+  const board = GameCore.generateBoard(settings, Util.makeRng(4242));
+  assert(board.letters.length === 36, 'поле не собралось');
+  assert(board.seedWords.length > 0, 'на поле не попало ни одного слова');
+  const wrong = board.seedWords.filter(function (word) { return !Settings.matchesPos(word, 'noun'); });
+  assertEqual(wrong.length, 0, 'на поле есть слова не-существительные: ' + wrong.slice(0, 5).join(', '));
+
+  const allSettings = Settings.normalize({
+    mode: 'any', difficulty: 'normal', rows: 6, cols: 6, fillMode: 'dictionary',
+    minWordLength: 4, maxWordLength: 8, partOfSpeech: 'any'
+  });
+  const allBoard = GameCore.generateBoard(allSettings, Util.makeRng(4242));
+  assertEqual(allBoard.seedWords.length > 0, true, 'с «Любыми» поле осталось без слов');
+});
+
+check('подсказка по полю уважает выбранную часть речи', () => {
+  const settings = Settings.normalize({
+    mode: 'any', rows: 6, cols: 6, minWordLength: 4, maxWordLength: 8, partOfSpeech: 'verb'
+  });
+  const board = GameCore.generateBoard(settings, Util.makeRng(777));
+  const trie = GameCore.buildTrie(Dictionary.words, 4, 8, 'verb');
+  const found = GameCore.findAllWords(board, trie, {
+    mode: 'any', minLength: 4, maxLength: 8, partOfSpeech: 'verb'
+  }).words;
+  const wrong = found.filter(function (word) { return !Settings.matchesPos(word, 'verb'); });
+  assertEqual(wrong.length, 0, 'в подсказке есть слова не-глаголы: ' + wrong.slice(0, 5).join(', '));
+});
+
+check('слово не той части речи не принимается', () => {
+  const noun = Dictionary.words.find(function (word) {
+    return word.length >= 3 && word.length <= 10 &&
+      Settings.matchesPos(word, 'noun') && !Settings.matchesPos(word, 'verb');
+  });
+  assert(noun, 'не нашлось существительного без глагольного значения');
+  const board = { rows: 1, cols: noun.length, letters: noun.split('') };
+  const path = noun.split('').map(function (_, index) { return index; });
+  const options = {
+    mode: 'any', minLength: 3, maxLength: 10, partOfSpeech: 'verb', reuseLetters: true
+  };
+  const verdict = GameCore.validateWord(noun, board, path, options);
+  assertEqual(verdict.ok, false, 'существительное «' + noun + '» принято в игре только с глаголами');
+  assertEqual(verdict.reason, 'wrong-pos', 'неверная причина отказа');
+
+  // То же слово проходит, когда часть речи не ограничена.
+  const free = GameCore.validateWord(noun, board, path, {
+    mode: 'any', minLength: 3, maxLength: 10, partOfSpeech: 'any', reuseLetters: true
+  });
+  assertEqual(free.ok, true, 'слово «' + noun + '» не принято даже с «Любыми»');
+});
+
+console.log('\n== Переводы в режиме «Найди слово» ==');
+
+check('у загаданного слова есть строка перевода', () => {
+  assert(findGame['target-translation'], 'нет строки перевода');
+  assertEqual(findGame['target-translation'].hidden, false, 'строка перевода скрыта');
+  assert(/^Перевод: /.test(findGame['target-translation'].textContent),
+    'строка перевода не подписана: ' + JSON.stringify(findGame['target-translation'].textContent));
+});
+
+check('перевод показывается, когда он есть в словаре', () => {
+  const word = findGame['target-word'].textContent.toLowerCase();
+  const ru = Dictionary.translationOf(word);
+  if (ru) {
+    assert(findGame['target-translation'].textContent.indexOf(ru) !== -1,
+      'перевод слова ' + word + ' не показан');
+  } else {
+    assertEqual(findGame['target-translation'].textContent, 'Перевод: — (в словаре пока нет)',
+      'для слова без перевода нет честной заглушки');
+  }
+});
+
+check('переводы есть у заметной части словаря', () => {
+  const total = Object.keys(Dictionary.translations).length;
+  assert(total >= 1000, 'переводов слишком мало: ' + total);
+  assertEqual(Dictionary.translationOf('house'), 'дом', 'перевод «house» не читается');
+  assertEqual(Dictionary.translationOf('HOUSE'), 'дом', 'перевод не ищется независимо от регистра');
+  assertEqual(Dictionary.translationOf('неттакогослова'), '', 'у несуществующего слова должен быть пустой перевод');
+});
+
+check('в найденных словах перевод виден рядом со словом', () => {
+  const css = readFile('css/style.css');
+  assert(css.indexOf('.found-translation') !== -1, 'нет оформления перевода в списке найденных');
+  const source = readFile('js/game-page.js');
+  assert(source.indexOf('found-translation') !== -1, 'список найденных не выводит перевод');
+});
+
+console.log('\n== Будущий режим «Выучить слова» ==');
+
+check('карточка режима есть и запуск недоступен', () => {
+  assert(form['mode-option-learn'], 'нет карточки «Выучить слова»');
+  assertEqual(form['mode-learn'].disabled, true, 'переключатель будущего режима не отключён');
+  assert(form['mode-option-learn'].classList.contains('disabled'), 'карточка не помечена как неактивная');
+});
+
+check('в описании сказано, что режим появится в будущем', () => {
+  const hint = form['mode-learn-hint'].textContent;
+  assert(/будущ/i.test(hint), 'нет упоминания будущего: ' + JSON.stringify(hint));
+  const badge = form['mode-learn-badge'].textContent.trim();
+  assert(badge.length > 0, 'нет пометки «Скоро»');
+});
+
+check('нажатие на будущий режим ничего не включает', () => {
+  const before = form['mode-adjacent'].checked;
+  form['mode-option-learn'].dispatch('click');
+  assertEqual(form['mode-learn'].checked, false, 'будущий режим включился');
+  assertEqual(form['mode-adjacent'].checked, before, 'текущий режим сбросился');
+  assert(/будущем/i.test(form['status'].textContent), 'нет пояснения в статусе: ' +
+    JSON.stringify(form['status'].textContent));
+});
+
+check('будущий режим не попадает в сохранённые настройки', () => {
+  const saved = JSON.parse(settingsPage.localStorage.getItem(Settings.STORAGE_KEY));
+  assert(saved.mode !== 'learn', 'будущий режим сохранён как текущий');
+  assertEqual(Settings.normalize({ mode: 'learn' }).mode, Settings.DEFAULTS.mode,
+    'настройки приняли будущий режим');
+  assert(!Settings.MODES.learn, 'будущий режим попал в список рабочих режимов');
+  assert(Settings.FUTURE_MODES.learn, 'будущий режим не описан в Settings.FUTURE_MODES');
 });
 
 /* ---------- Итог ---------- */

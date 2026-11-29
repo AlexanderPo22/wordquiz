@@ -1,0 +1,2136 @@
+# Переводы слов словаря на русский язык.
+# Формат строки: слово — перевод. Несколько слов сразу — через слеш: eat/eats — есть.
+# Разные значения — через точку с запятой. Перевод не может содержать | и '.
+# Применяется к словарю командой: node tools/build-translations.js
+
+# ---------- Люди и семья ----------
+people — люди
+person — человек, лицо, особа
+man — мужчина, человек
+men — мужчины
+woman — женщина
+women — женщины
+child — ребёнок
+children — дети
+kid — ребёнок, шутить
+kids — дети
+baby — младенец, ребёнок
+boy — мальчик
+boys — мальчики
+girl — девочка
+girls — девочки
+family — семья
+parent — родитель
+parents — родители
+mother/mom/mother — мать, мама
+mama — мама
+father/dad — отец, папа
+daddy — папа
+son — сын
+sons — сыны
+daughter — дочь
+brother — брат
+sister — сестра
+sisters — сёстры
+husband — муж
+wife — жена
+married — женатый, замужняя
+wedding — свадьба
+grandmother — бабушка
+grandfather — дедушка
+grandma — бабушка
+grandpa — дедушка
+grandson — внук
+granddaughter — внучка
+uncle — дядя
+aunt — тётя
+cousin — двоюродный брат или сестра
+nephew — племянник
+niece — племянница
+childhood — детство
+adult — взрослый
+teenager — подросток
+neighbor — сосед
+neighbors — соседи
+friend — друг
+friends — друзья
+friendship — дружба
+enemy — враг
+enemies — враги
+guest — гость
+guests — гости
+host — хозяин, принимать гостей
+stranger — незнакомец
+citizen — гражданин
+public — публика, общественный
+society — общество
+community — сообщество
+crowd — толпа
+group — группа
+team — команда, бригада
+member — член, участник
+members — члены, участники
+leader — лидер, руководитель
+boss — начальник
+coworker — коллега
+partner — партнёр
+couple — пара
+single — один, одиночный
+male — мужчина, мужской
+female — женщина, женский
+gender — пол, род
+human — человек, человеческий
+humans — люди
+nobody — никто
+somebody — кто-то
+everybody — все
+anyone — кто угодно, любой
+someone — кто-то
+everyone — каждый, все
+guy — парень
+guys — ребята
+boyfriend — парень, любимый
+girlfriend — девушка, любимая
+lover — любимый, любовник
+love — любить, любовь
+loves — любит
+loved — любил, любимый
+loving — любящий
+kiss — целовать, поцелуй
+kisses — целует, поцелуи
+kissed — поцеловал
+hug — обнимать, объятие
+marry — жениться, выходить замуж
+name — имя
+names — имена
+nickname — прозвище
+surname — фамилия
+age — возраст, век
+birthday — день рождения
+birth — рождение
+death — смерть
+funeral — похороны
+life — жизнь
+lives — жизни, жить
+death — смерть
+
+# ---------- Дом ----------
+house — дом
+houses — дома
+home — дом, дома
+homes — дома
+apartment — квартира
+flat — квартира, плоский
+room — комната
+rooms — комнаты
+bedroom — спальня
+kitchen — кухня
+bathroom — ванная
+toilet — туалет
+hall — зал, коридор
+corridor — коридор
+floor — пол, этаж
+floors — полы, этажи
+ceiling — потолок
+wall — стена
+walls — стены
+roof — крыша
+door — дверь
+doors — двери
+window — окно
+windows — окна
+key — ключ
+keys — ключи
+lock — замок, запирать
+lock — замок, запирать
+stairs — лестница
+ladder — лестница-стремянка
+elevator — лифт
+garage — гараж
+garden — сад
+garden — сад
+yard — двор
+fence — забор
+gate — ворота
+balcony — балкон
+basement — подвал
+attic — чердак
+storage — хранение, склад
+furniture — мебель
+table — стол
+tables — столы
+chair — стул
+chairs — стулья
+sofa — диван
+couch — диван
+bed — кровать
+beds — кровати
+pillow — подушка
+blanket — одеяло
+sheet — лист, простыня
+curtain — занавеска
+carpet — ковёр
+rug — небольшой ковёр
+mirror — зеркало
+lamp — лампа
+light — свет, лёгкий, освещать
+lights — огни, свет
+candle — свеча
+switch — выключатель, переключать
+plumbing — сантехника
+pipe — труба
+tap — кран
+sink — раковина, тонуть
+shelf — полка
+shelves — полки
+drawer — ящик (выдвижной)
+closet — шкаф, чулан
+wardrobe — гардероб, шкаф
+basket — корзина
+bin — бак, урна
+trash — мусор
+garbage — мусор
+rubbish — мусор
+clean — чистый, чистить
+dirty — грязный
+tidy — опрятный, убирать
+mess — беспорядок
+towel — полотенце
+soap — мыло
+shampoo — шампунь
+toothbrush — зубная щётка
+toothpaste — зубная паста
+brush — щётка, чистить
+comb — расчёска, причёсываться
+razor — бритва
+sweep — подметать
+wipe — вытирать
+wash — мыть
+washing — мытьё, стирка
+iron — утюг, гладить, железо
+vacuum — пылесос, пылесосить
+
+# ---------- Еда и напитки ----------
+food — еда
+foods — продукты
+meal — приём пищи, еда
+breakfast — завтрак
+lunch — обед
+dinner — ужин
+supper — ужин
+snack — перекус
+snacks — закуски
+dish — блюдо, тарелка
+dishes — посуда, блюда
+menu — меню
+restaurant — ресторан
+cafe — кафе
+bar — бар, брусок
+kitchen — кухня
+cook — готовить, повар
+cooking — готовка
+bake — печь (выпекать)
+baker — пекарь
+boil — кипятить
+fry — жарить
+roast — жарить, запекать
+grill — гриль, жарить
+mix — смешивать, смесь
+cut — резать, разрез
+slice — ломтик, нарезать
+peel — кожура, очищать
+taste — вкус, пробовать
+flavor — вкус, аромат
+delicious — вкусный
+sweet — сладкий
+sour — кислый
+salty — солёный
+bitter — горький
+spicy — острый
+fresh — свежий
+stale — чёрствый
+water — вода
+milk — молоко
+tea — чай
+coffee — кофе
+juice — сок
+soda — газировка
+wine — вино
+beer — пиво
+drink — пить, напиток
+drinks — напитки
+drinking — питьё
+cup — чашка
+cups — чашки
+glass — стакан, стекло
+bottle — бутылка
+bottles — бутылки
+mug — кружка
+jar — банка
+can — банка, мочь
+kettle — чайник (для кипятка)
+teapot — заварной чайник
+pot — кастрюля, горшок
+pan — сковорода
+plate — тарелка
+plates — тарелки
+bowl — миска
+spoon — ложка
+fork — вилка
+knife — нож
+napkin — салфетка
+straw — соломинка, солома
+rice — рис
+bread — хлеб
+butter — масло (сливочное)
+cheese — сыр
+egg — яйцо
+eggs — яйца
+meat — мясо
+beef — говядина
+pork — свинина
+chicken — курица, цыплёнок
+fish — рыба, ловить рыбу
+seafood — морепродукты
+soup — суп
+salad — салат
+sandwich — бутерброд, сэндвич
+pizza — пицца
+pasta — макароны
+noodle/noodles — лапша
+burger — гамбургер
+cake — торт, пирожное
+pie — пирог
+cookie — печенье
+cookies — печенье
+biscuit — печенье, бисквит
+candy — конфета
+chocolate — шоколад
+sugar — сахар
+salt — соль
+pepper — перец
+oil — масло (растительное), нефть
+honey — мёд
+jam — варенье, джем
+cream — сливки, крем
+ice — лёд
+snow — снег
+fruit — фрукт
+fruits — фрукты
+apple — яблоко
+banana — банан
+orange — апельсин, оранжевый
+lemon — лимон
+grape — виноград
+peach — персик
+plum — слива
+pear — груша
+cherry — вишня, черешня
+melon — дыня
+watermelon — арбуз
+strawberry — земляника, клубника
+pineapple — ананас
+berry — ягода
+vegetable — овощ
+vegetables — овощи
+potato — картофель
+tomato — помидор
+carrot — морковь
+onion — лук
+garlic — чеснок
+cabbage — капуста
+cucumber — огурец
+pumpkin — тыква
+mushroom — гриб
+corn — кукуруза
+bean — боб, фасоль
+beans — бобы, фасоль
+nut — орех
+nuts — орехи
+seed — семя
+wheat — пшеница
+flour — мука
+sauce — соус
+vinegar — уксус
+yogurt — йогурт
+cereal — хлопья, крупа
+hamburger — гамбургер
+pancake — блин
+dough — тесто
+bakery — пекарня
+hungry — голодный
+thirsty — испытывающий жажду
+hunger — голод
+thirst — жажда
+diet — диета
+recipe — рецепт
+
+# ---------- Природа и погода ----------
+nature — природа
+natural — природный, естественный
+sky — небо
+sun — солнце
+sunny — солнечный
+moon — луна
+moonlight — лунный свет
+star — звезда
+stars — звёзды
+star — звезда
+cloud — облако, туча
+clouds — облака
+cloudy — облачный
+rain — дождь, идти (о дожде)
+rainy — дождливый
+snowy — снежный
+wind — ветер
+windy — ветреный
+storm — шторм, буря
+thunder — гром
+lightning — молния
+fog — туман
+foggy — туманный
+frost — мороз, иней
+ice — лёд
+rainbow — радуга
+weather — погода
+climate — климат
+temperature — температура
+heat — жара, нагревать
+cold — холод, холодный
+warm — тёплый, согревать
+cool — прохладный, крутой
+hot — жаркий, горячий
+wet — мокрый
+dry — сухой, сушить
+air — воздух
+fire — огонь, костёр
+smoke — дым, курить
+flame — пламя
+ash — пепел
+earth — земля, Земля
+world — мир, свет
+ground — земля, грунт
+soil — почва
+stone — камень
+rock — скала, камень
+sand — песок
+dirt — грязь
+dust — пыль
+mud — грязь, глина
+mountain — гора
+mountains — горы
+hill — холм
+valley — долина
+cliff — утёс
+cave — пещера
+desert — пустыня
+forest — лес
+woods — лес
+tree — дерево
+trees — деревья
+wood — дерево (материал), лес
+branch — ветка
+leaf — лист
+leaves — листья
+root — корень
+grass — трава
+flower — цветок
+flowers — цветы
+bush — куст
+plant — растение, сажать
+plants — растения
+seed — семя
+field — поле
+farm — ферма
+farmer — фермер
+crop — урожай, культура
+harvest — урожай, убирать урожай
+river — река
+lake — озеро
+pond — пруд
+sea — море
+ocean — океан
+beach — пляж
+coast — побережье
+shore — берег
+island — остров
+stream — ручей, поток
+waterfall — водопад
+wave — волна, махать
+waves — волны
+water — вода
+depth — глубина
+deep — глубокий
+shallow — мелкий, неглубокий
+high — высокий
+low — низкий, низко
+tall — высокий (о росте)
+short — короткий, низкий
+wide — широкий
+narrow — узкий
+thick — толстый
+thin — тонкий
+heavy — тяжёлый
+light — лёгкий, свет
+empty — пустой
+full — полный
+open — открывать, открытый
+close — закрывать, близкий
+liquid — жидкость, жидкий
+solid — твёрдый, прочный
+gas — газ
+material — материал
+metal — металл
+steel — сталь
+gold — золото, золотой
+silver — серебро, серебряный
+copper — медь
+iron — железо, утюг
+plastic — пластик, пластиковый
+cotton — хлопок
+wool — шерсть
+silk — шёлк
+leather — кожа (материал)
+wood — древесина
+paper — бумага
+glass — стекло, стакан
+
+# ---------- Животные ----------
+animal — животное
+animals — животные
+wild — дикий
+pet — домашнее животное
+cow — корова
+horse — лошадь
+pig — свинья
+sheep — овца
+goat — коза
+chicken — курица
+duck — утка
+goose — гусь
+turkey — индейка
+rabbit — кролик
+mouse — мышь
+rat — крыса
+cat — кошка
+dog — собака
+dogs — собаки
+puppy — щенок
+kitten — котёнок
+bird — птица
+birds — птицы
+wing — крыло
+feather — перо
+egg — яйцо
+nest — гнездо
+beak — клюв
+fish — рыба
+shark — акула
+whale — кит
+dolphin — дельфин
+crab — краб
+lobster — омар
+octopus — осьминог
+turtle — черепаха
+snake — змея
+frog — лягушка
+lizard — ящерица
+crocodile — крокодил
+insect — насекомое
+bee — пчела
+ant — муравей
+spider — паук
+butterfly — бабочка
+mosquito — комар
+fly — муха, летать
+bug — жук, ошибка
+worm — червь, глист
+snail — улитка
+bear — медведь
+wolf — волк
+fox — лиса
+lion — лев
+tiger — тигр
+elephant — слон
+monkey — обезьяна
+gorilla — горилла
+giraffe — жираф
+zebra — зебра
+deer — олень
+rabbit — кролик
+squirrel — белка
+hedgehog — ёж
+bat — летучая мышь, бита
+penguin — пингвин
+owl — сова
+eagle — орёл
+crow — ворона
+parrot — попугай
+pigeon — голубь
+camel — верблюд
+donkey — осёл
+sheep — овца
+panda — панда
+koala — коала
+dinosaur — динозавр
+dragon — дракон
+monster — монстр
+zoo — зоопарк
+animal — животное
+hunt — охотиться, охота
+hunter — охотник
+fur — мех, шерсть
+tail — хвост
+claw — коготь
+paw — лапа
+horn — рог, гудок
+shell — раковина, снаряд
+
+# ---------- Тело и здоровье ----------
+body — тело
+head — голова
+face — лицо
+hair — волосы
+eye — глаз
+eyes — глаза
+ear — ухо
+ears — уши
+nose — нос
+mouth — рот
+lip — губа
+lips — губы
+tooth — зуб
+teeth — зубы
+tongue — язык (во рту)
+neck — шея
+shoulder — плечо
+arm — рука (от плеча)
+arms — руки, оружие
+hand — рука (кисть)
+hands — руки
+finger — палец (руки)
+thumb — большой палец
+chest — грудь, сундук
+back — спина, назад
+stomach — живот, желудок
+leg — нога (от бедра)
+legs — ноги
+knee — колено
+foot — ступня, фут
+feet — ступни, футы
+toe — палец ноги
+skin — кожа
+bone — кость
+bones — кости
+blood — кровь
+heart — сердце
+brain — мозг
+lung — лёгкое
+muscle — мышца
+nerve — нерв
+voice — голос
+breath — дыхание
+sweat — пот, потеть
+tear — слеза, рвать
+smile — улыбка, улыбаться
+smiles — улыбки, улыбается
+laugh — смеяться, смех
+laughs — смех, смеётся
+cry — плакать, крик
+sigh — вздыхать, вздох
+health — здоровье
+healthy — здоровый
+sick — больной
+illness — болезнь
+disease — болезнь
+pain — боль
+painful — болезненный
+hurt — болеть, ранить
+wound — рана
+injury — травма
+fever — жар, лихорадка
+cough — кашель, кашлять
+cold — простуда
+flu — грипп
+headache — головная боль
+medicine — лекарство, медицина
+drug — лекарство, наркотик
+pill — таблетка
+doctor — врач
+nurse — медсестра
+hospital — больница
+patient — пациент, терпеливый
+surgery — операция, хирургия
+cure — лечить, лечение
+heal — заживать, исцелять
+treatment — лечение
+injection — укол, инъекция
+bandage — бинт, повязка
+ambulance — скорая помощь
+clinic — клиника
+pharmacy — аптека
+vaccine — вакцина
+virus — вирус
+bacteria — бактерии
+infection — инфекция
+wound — рана
+sleep — сон, спать
+tired — усталый
+rest — отдых, отдыхать
+energy — энергия
+strong — сильный
+weak — слабый
+fit — в форме, подходить
+fat — жир, толстый
+thin — худой, тонкий
+weight — вес
+height — рост, высота
+
+# ---------- Одежда ----------
+clothes — одежда
+clothing — одежда
+wear — носить (одежду)
+dress — платье, одеваться
+shirt — рубашка
+pants — брюки
+trousers — брюки
+jeans — джинсы
+skirt — юбка
+jacket — куртка, пиджак
+coat — пальто
+sweater — свитер
+hat — шляпа
+cap — кепка
+socks — носки
+shoe — обувь, туфель
+shoes — обувь, туфли
+boot — сапог
+slippers — тапочки
+gloves — перчатки
+scarf — шарф
+belt — ремень
+tie — галстук, завязывать
+button — пуговица, кнопка
+pocket — карман
+sleeve — рукав
+uniform — форма (одежда)
+underwear — нижнее бельё
+suit — костюм
+jewelry — украшения
+ring — кольцо, звонить
+necklace — ожерелье
+watch — часы, смотреть
+umbrella — зонт
+glasses — очки, стаканы
+bag — сумка
+purse — сумочка, кошелёк
+wallet — бумажник
+suitcase — чемодан
+backpack — рюкзак
+sneakers — кроссовки
+linen — лён, бельё
+
+# ---------- Транспорт и город ----------
+car — машина, автомобиль
+cars — машины
+vehicle — транспортное средство
+bus — автобус
+truck — грузовик
+van — фургон
+taxi — такси
+train — поезд, тренировать
+subway — метро
+tram — трамвай
+bike — велосипед
+bicycle — велосипед
+motorcycle — мотоцикл
+scooter — скутер
+boat — лодка
+ship — корабль
+plane — самолёт, плоскость
+airplane — самолёт
+helicopter — вертолёт
+rocket — ракета
+engine — двигатель
+motor — мотор
+wheel — колесо
+tire — шина
+brake — тормоз, тормозить
+fuel — топливо
+gasoline — бензин
+oil — масло, нефть
+parking — парковка
+drive — водить, ехать
+driver — водитель
+ride — ехать верхом, поездка
+fly — летать
+flight — полёт, рейс
+travel — путешествовать, путешествие
+trip — поездка
+journey — путешествие
+road — дорога
+street — улица
+avenue — проспект
+highway — шоссе
+bridge — мост
+tunnel — туннель
+crossing — перекрёсток, переход
+traffic — движение, пробки
+signal — сигнал
+sign — знак, подписывать
+map — карта (географическая)
+route — маршрут
+city — город
+town — городок
+village — деревня
+capital — столица, капитал
+downtown — центр города
+center — центр
+square — площадь, квадрат
+corner — угол
+block — квартал, блокировать
+building — здание
+skyscraper — небоскрёб
+house — дом
+store — магазин, хранить
+shop — магазин, делать покупки
+shops — магазины
+market — рынок
+mall — торговый центр
+office — офис
+factory — фабрика, завод
+bank — банк, берег
+library — библиотека
+museum — музей
+theater — театр
+cinema — кинотеатр
+movie — фильм
+park — парк, парковать
+playground — площадка для игр
+stadium — стадион
+church — церковь
+temple — храм
+castle — замок (строение)
+tower — башня
+wall — стена
+hotel — отель
+motel — мотель
+street — улица
+road — дорога
+
+# ---------- Работа, учёба, деньги ----------
+work — работа, работать
+job — работа, должность
+jobs — работы
+worker — рабочий
+employee — сотрудник
+employer — работодатель
+manager — менеджер, руководитель
+office — офис
+company — компания
+business — бизнес, дело
+company — компания, фирма
+meeting — встреча, совещание
+project — проект
+plan — план, планировать
+task — задача
+deadline — срок
+report — отчёт, сообщать
+document — документ
+email — электронная почта
+letter — письмо
+letter — письмо
+message — сообщение
+phone — телефон
+call — звонить, зов
+meeting — встреча
+interview — собеседование, интервью
+resume — резюме
+career — карьера
+salary — зарплата
+wage — заработок
+pay — платить, плата
+payment — платёж
+money — деньги
+cash — наличные
+coin — монета
+coins — монеты
+bill — счёт, банкнота
+credit — кредит
+debt — долг
+loan — заём
+tax — налог
+income — доход
+profit — прибыль
+loss — потеря, убыток
+price — цена
+cost — стоимость, стоить
+cheap — дешёвый
+expensive — дорогой
+free — бесплатный, свободный
+buy — покупать
+purchase — покупка, покупать
+sell — продавать
+sale — продажа, распродажа
+store — магазин
+customer — покупатель, клиент
+client — клиент
+order — заказ, порядок, заказывать
+deliver — доставлять
+delivery — доставка
+shipment — отправка, груз
+package — посылка, пакет
+box — коробка
+invoice — счёт, накладная
+bank — банк
+account — счёт, учётная запись
+budget — бюджет
+invest — инвестировать
+investment — инвестиция
+share — доля, делиться
+stock — акция, запас
+trade — торговля, торговать
+market — рынок
+economy — экономика
+economy — экономика
+industry — промышленность
+company — компания
+product — продукт, товар
+service — служба, обслуживание
+quality — качество
+management — управление
+department — отдел
+staff — персонал
+boss — начальник
+worker — рабочий
+farmer — фермер
+engineer — инженер
+teacher — учитель
+student — студент
+school — школа
+schools — школы
+college — колледж
+university — университет
+class — класс, урок
+lesson — урок
+homework — домашнее задание
+exam — экзамен
+test — тест, проверять
+grade — оценка, класс
+subject — предмет, тема
+science — наука
+history — история
+math — математика
+physics — физика
+chemistry — химия
+biology — биология
+geography — география
+language — язык
+english — английский
+russian — русский
+word — слово
+words — слова
+sentence — предложение
+text — текст
+page — страница
+book — книга
+books — книги
+novel — роман
+story — рассказ, история
+stories — рассказы, истории
+poem — стихотворение
+poetry — поэзия
+author — автор
+writer — писатель
+reader — читатель
+read — читать
+reading — чтение
+write — писать
+writing — письмо, писание
+pen — ручка
+pencil — карандаш
+notebook — тетрадь
+desk — письменный стол
+board — доска, борт
+lesson — урок
+study — учиться, учёба
+learn — учить, узнавать
+teach — учить (кого-то)
+teacher — учитель
+pupil — ученик
+school — школа
+knowledge — знание
+skill — навык, умение
+education — образование
+degree — степень, градус
+scholarship — стипендия
+research — исследование
+laboratory — лаборатория
+experiment — эксперимент
+theory — теория
+idea — идея
+question — вопрос
+answer — ответ, отвечать
+problem — проблема
+solution — решение
+example — пример
+explain — объяснять
+understand — понимать
+remember — помнить
+forget — забывать
+think — думать
+thought — мысль
+knowledge — знание
+memory — память
+
+# ---------- Природа времени ----------
+time — время
+hour — час
+minute — минута
+second — секунда, второй
+day — день
+days — дни
+week — неделя
+month — месяц
+year — год
+years — годы
+morning — утро
+afternoon — день (после полудня)
+evening — вечер
+night — ночь
+midnight — полночь
+noon — полдень
+today — сегодня
+tomorrow — завтра
+yesterday — вчера
+now — сейчас, теперь
+soon — скоро
+later — позже
+early — ранний, рано
+late — поздний, поздно
+always — всегда
+never — никогда
+often — часто
+sometimes — иногда
+usually — обычно
+rarely — редко
+again — снова
+already — уже
+still — всё ещё, тихий
+yet — ещё (не)
+moment — момент
+instant — мгновение
+period — период
+season — время года, сезон
+summer — лето
+winter — зима
+spring — весна, пружина, родник
+autumn — осень
+fall — падать, осень
+calendar — календарь
+clock — часы (настенные)
+date — дата, свидание
+Monday — понедельник
+Tuesday — вторник
+Wednesday — среда
+Thursday — четверг
+Friday — пятница
+Saturday — суббота
+Sunday — воскресенье
+January — январь
+February — февраль
+March — март
+April — апрель
+May — май
+June — июнь
+July — июль
+August — август
+September — сентябрь
+October — октябрь
+November — ноябрь
+December — декабрь
+century — век
+future — будущее
+past — прошлое, мимо
+present — подарок, настоящий, представлять
+holiday — праздник, отпуск
+vacation — отпуск, каникулы
+festival — фестиваль
+party — вечеринка, партия
+birthday — день рождения
+gift — подарок
+celebration — празднование
+ceremony — церемония
+tradition — традиция
+
+# ---------- Движение и действия ----------
+go — идти, ехать
+goes — идёт, едет
+went — пошёл, поехал
+gone — ушедший
+come — приходить
+comes — приходит
+came — пришёл
+coming — приходящий, прибытие
+arrive — прибывать
+leave — уходить, оставлять
+leaves — уходит, оставляет
+entering — вход, входить
+enter — входить
+exit — выход
+walk — ходить, прогулка
+run — бежать, бег
+runs — бежит
+running — бег, бегущий
+jump — прыгать, прыжок
+hop — прыгать (на одной ноге)
+climb — взбираться
+crawl — ползти
+swim — плавать
+swimming — плавание
+dance — танцевать, танец
+dancing — танцы
+sing — петь
+singing — пение
+music — музыка
+song — песня
+songs — песни
+play — играть, пьеса
+playing — игра, играющий
+game — игра
+games — игры
+sport — спорт
+sports — спорт
+soccer — футбол
+football — футбол
+basketball — баскетбол
+tennis — теннис
+golf — гольф
+hockey — хоккей
+baseball — бейсбол
+race — гонка, раса
+match — матч, спичка, соответствовать
+win — побеждать, победа
+won — выиграл
+lose — терять, проигрывать
+lost — потерянный, потерял
+beat — бить, побеждать
+player — игрок
+team — команда
+coach — тренер
+referee — судья
+score — счёт, очки
+ticket — билет
+throw — бросать
+catch — ловить
+kick — пинать
+hit — ударять, попадание
+push — толкать
+pull — тянуть
+carry — нести
+lift — поднимать
+drop — ронять, капля
+pick — выбирать, подбирать
+hold — держать
+grab — хватать
+touch — трогать, касание
+feel — чувствовать, ощущение
+feels — чувствует
+hear — слышать
+listen — слушать
+see — видеть
+look — смотреть, взгляд
+watch — смотреть, часы
+notice — замечать, объявление
+find — находить
+search — искать, поиск
+hide — прятать, скрываться
+show — показывать, шоу
+display — показывать, дисплей
+open — открывать
+close — закрывать, близко
+shut — закрывать
+turn — поворачивать, очередь
+move — двигать, двигаться
+stop — останавливаться, остановка
+continue — продолжать
+start — начинать, начало
+begin — начинать
+end — заканчивать, конец
+finish — заканчивать, финиш
+wait — ждать
+stay — оставаться
+sit — сидеть
+stand — стоять, стенд
+lie — лежать, лгать
+sleep — спать
+wake — просыпаться, будить
+wake up — просыпаться
+eat — есть (принимать пищу)
+eats — ест
+ate — ел
+eating — еда, едящий
+drink — пить
+smell — пахнуть, запах
+taste — пробовать, вкус
+breathe — дышать
+wash — мыть
+brush — чистить щёткой
+comb — причёсываться
+dress — одеваться, платье
+shave — бриться
+bathe — купать, купаться
+dance — танцевать
+jump — прыгать
+kick — пинать
+throw — бросать
+fly — летать
+float — плыть (по поверхности)
+fall — падать
+rise — подниматься
+raise — поднимать
+grow — расти, выращивать
+build — строить
+make — делать, создавать
+made — сделанный, сделал
+create — создавать
+invent — изобретать
+fix — чинить, исправлять
+repair — ремонтировать
+break — ломать, перерыв
+broke — сломал
+broken — сломанный
+cut — резать
+tear — рвать, слеза
+fold — складывать
+bend — сгибать
+twist — крутить
+turn — поворачивать
+spin — вращать
+roll — катить, рулет
+shake — трясти
+hit — ударять
+punch — бить кулаком, удар
+fight — драться, бой
+kill — убивать
+save — спасать, сохранять
+help — помогать, помощь
+protect — защищать
+attack — атака, атаковать
+defend — защищать
+shoot — стрелять
+hunt — охотиться
+chase — гнаться, погоня
+escape — убегать, побег
+follow — следовать
+lead — вести, лидерство
+join — присоединяться
+share — делиться, делить
+give — давать
+gives — даёт
+gave — дал
+given — данный
+take — брать
+takes — берёт
+took — взял
+taken — взятый
+bring — приносить
+send — отправлять
+sent — отправленный
+receive — получать
+accept — принимать
+refuse — отказываться
+offer — предлагать, предложение
+ask — спрашивать, просить
+answer — отвечать, ответ
+tell — рассказывать, говорить
+told — рассказал
+say — говорить
+says — говорит
+said — сказал
+speak — говорить, разговаривать
+talk — разговаривать, разговор
+chat — болтать, чат
+whisper — шептать, шёпот
+shout — кричать, крик
+scream — кричать, вопль
+call — звонить, называть
+name — называть, имя
+laugh — смеяться
+smile — улыбаться
+cry — плакать
+weep — рыдать
+dream — мечтать, сон
+hope — надеяться, надежда
+wish — желать, желание
+want — хотеть
+need — нуждаться, нужда
+like — нравиться, как, похожий
+love — любить
+hate — ненавидеть
+fear — бояться, страх
+worry — волноваться, беспокойство
+wonder — интересоваться, чудо
+believe — верить
+trust — доверять, доверие
+doubt — сомневаться, сомнение
+agree — соглашаться
+disagree — не соглашаться
+decide — решать
+choose — выбирать
+chose — выбрал
+try — пытаться, пробовать
+attempt — пытаться, попытка
+fail — терпеть неудачу
+succeed — добиваться успеха
+succeed — преуспеть
+achieve — достигать
+aim — целиться, цель
+plan — планировать
+prepare — готовить
+ready — готовый
+arrange — устраивать, организовывать
+manage — управлять, справляться
+organize — организовывать
+control — управлять, контроль
+rule — правило, править
+command — командовать, команда
+allow — разрешать
+permit — разрешать, разрешение
+forbid — запрещать
+order — приказывать, заказ
+suggest — предлагать
+advise — советовать
+warn — предупреждать
+promise — обещать, обещание
+threaten — угрожать
+complain — жаловаться
+apologize — извиняться
+thank — благодарить
+thanks — спасибо
+welcome — приветствовать, добро пожаловать
+greet — приветствовать
+meet — встречать, знакомиться
+met — встретил
+visit — посещать, визит
+invite — приглашать
+introduce — представлять
+join — присоединяться
+welcome — приветствовать
+leave — уходить
+return — возвращаться, возврат
+come back — возвращаться
+stay — оставаться
+remain — оставаться
+live — жить
+die — умирать
+born — рождённый
+grow — расти
+age — стареть, возраст
+
+# ---------- Характер и эмоции ----------
+happy — счастливый
+happiness — счастье
+sad — грустный
+sadness — грусть
+angry — злой, сердитый
+anger — гнев
+afraid — испуганный
+fear — страх
+scared — напуганный
+brave — смелый
+bold — смелый, дерзкий
+courage — смелость
+kind — добрый, вид
+kindness — доброта
+friendly — дружелюбный
+polite — вежливый
+rude — грубый
+honest — честный
+truth — правда
+lie — ложь, лежать
+true — истинный, верный
+false — ложный, неверный
+loyal — верный
+patient — терпеливый
+calm — спокойный
+quiet — тихий
+loud — громкий
+nervous — нервный
+proud — гордый
+shy — застенчивый
+confident — уверенный
+confidence — уверенность
+lazy — ленивый
+busy — занятый
+serious — серьёзный
+funny — смешной
+smart — умный
+clever — умный, сообразительный
+silly — глупый
+stupid — глупый
+wise — мудрый
+crazy — сумасшедший
+gentle — нежный, мягкий
+soft — мягкий
+hard — твёрдый, трудный
+easy — лёгкий, простой
+difficult — трудный
+simple — простой
+complex — сложный
+important — важный
+useful — полезный
+interesting — интересный
+boring — скучный
+beautiful — красивый
+pretty — хорошенький, довольно
+ugly — уродливый, страшный
+handsome — красивый (о мужчине)
+cute — милый
+nice — приятный, хороший
+good — хороший
+better — лучше
+best — лучший
+bad — плохой
+worse — хуже
+worst — худший
+great — отличный, великий
+excellent — превосходный
+perfect — совершенный
+wonderful — чудесный
+amazing — изумительный
+awful — ужасный
+terrible — ужасный
+horrible — ужасный
+strange — странный
+weird — странный
+normal — нормальный
+special — особенный
+real — настоящий
+fake — подделка, поддельный
+right — правильный, правый
+wrong — неправильный, неверный
+fair — справедливый, честный
+unfair — несправедливый
+free — свободный, бесплатный
+safe — безопасный
+dangerous — опасный
+danger — опасность
+lucky — удачливый
+luck — удача
+surprise — удивлять, сюрприз
+surprised — удивлённый
+shock — шок, потрясать
+excited — взволнованный, воодушевлённый
+bored — скучающий
+interested — интересующийся
+curious — любопытный
+brave — смелый
+jealous — ревнивый
+lonely — одинокий
+lonely — одинокий
+alone — один, в одиночку
+
+# ---------- Глаголы общего вида ----------
+do — делать
+does — делает
+did — сделал
+done — сделанный
+make — делать, создавать
+happen — происходить
+occur — случаться
+cause — вызывать, причина
+become — становиться
+became — стал
+seem — казаться
+appear — появляться, казаться
+look like — выглядеть как
+look — смотреть, выглядеть
+feel — чувствовать, казаться
+sound — звучать, звук
+prove — доказывать
+explain — объяснять
+describe — описывать
+mean — значить, подлый
+mention — упоминать
+report — сообщать, отчёт
+announce — объявлять
+state — заявлять, состояние
+claim — утверждать, требование
+admit — признавать
+deny — отрицать
+agree — соглашаться
+argue — спорить
+discuss — обсуждать
+debate — дебаты, спорить
+complain — жаловаться
+demand — требовать, спрос
+request — просить, запрос
+require — требовать
+provide — предоставлять
+supply — поставлять, запас
+support — поддерживать, поддержка
+help — помогать
+serve — служить, обслуживать
+use — использовать, использование
+used — использованный
+apply — применять, подавать заявку
+cover — покрывать, обложка
+include — включать
+contain — содержать
+add — добавлять
+remove — удалять
+delete — удалять
+replace — заменять
+change — менять, изменение
+keep — держать, хранить
+kept — хранил
+put — класть
+placed — размещённый
+set — ставить, набор
+place — место, ставить
+lay — класть
+fill — наполнять
+pour — наливать
+spill — проливать
+empty — опустошать, пустой
+put on — надевать
+take off — снимать
+turn on — включать
+turn off — выключать
+switch on — включать
+switch off — выключать
+connect — соединять
+disconnect — разъединять
+link — связывать, ссылка
+join — соединять
+separate — разделять, отдельный
+divide — делить
+split — раскалывать, разделять
+combine — объединять
+gather — собирать
+collect — собирать (коллекционировать)
+save — сохранять, спасать
+store — хранить, магазин
+hide — прятать
+cover — укрывать
+waste — тратить зря, отходы
+spend — тратить, проводить (время)
+earn — зарабатывать
+owe — быть должным
+lend — одалживать (давать)
+borrow — брать взаймы
+win — выигрывать
+defeat — побеждать, поражение
+try — пытаться
+practice — практика, практиковаться
+train — тренировать, поезд
+exercise — упражнение, упражняться
+learn — учиться
+study — учиться, изучать
+repeat — повторять
+remember — помнить
+forget — забывать
+remind — напоминать
+recall — вспоминать
+
+# ---------- Служебные и частотные ----------
+I — я
+you — ты, вы
+he — он
+she — она
+it — это, оно
+we — мы
+they — они
+me — меня, мне
+him — его, ему
+her — её, ей
+us — нас, нам
+them — их, им
+my — мой
+your — твой, ваш
+his — его
+its — его, её (о предмете)
+our — наш
+their — их
+mine — мой (местоимение)
+yours — твой, ваш
+ours — наш
+theirs — их
+myself — сам, себя
+yourself — сам, себя
+himself — себя, сам
+herself — себя, сама
+itself — себя, само
+ourselves — себя, сами
+themselves — себя, сами
+this — этот
+that — тот, что
+these — эти
+those — те
+here — здесь
+there — там
+where — где
+when — когда
+why — почему
+how — как
+what — что, какой
+which — который
+who — кто
+whom — кого, кому
+whose — чей
+and — и, а
+or — или
+but — но
+if — если
+because — потому что
+so — так, поэтому
+than — чем
+then — тогда, затем
+also — также
+too — тоже, слишком
+very — очень
+more — больше
+most — самый, большинство
+less — меньше
+least — наименьший
+much — много
+many — много
+few — мало (исчисляемое)
+little — мало, маленький
+a lot — много
+some — немного, некоторые
+any — любой, никакой
+all — всё, все
+both — оба
+each — каждый
+every — каждый
+either — любой из двух
+neither — ни один из двух
+other — другой
+another — другой, ещё один
+same — тот же
+such — такой
+own — собственный
+only — только
+even — даже
+just — просто, только что
+not — не
+no — нет, нет
+yes — да
+of — из, о
+to — к, в
+in — в
+on — на
+at — в, у
+by — у, около, посредством
+for — для
+with — с
+without — без
+from — от, из
+about — о, около
+into — в, внутрь
+over — над, через
+under — под
+between — между
+among — среди
+through — через, сквозь
+during — во время
+before — до, перед
+after — после, за
+above — над
+below — под, ниже
+up — вверх
+down — вниз
+out — наружу, вне
+off — от, выключено
+away — прочь, далеко
+back — назад, спина
+onto — на (поверхность)
+upon — на, после
+toward — по направлению к
+against — против
+across — через, поперёк
+along — вдоль
+around — вокруг
+beside — рядом, около
+behind — за, позади
+beyond — за, вне
+inside — внутри
+outside — снаружи
+near — рядом, близкий
+far — далёкий, далеко
+once — однажды
+twice — дважды
+ever — когда-либо
+maybe — может быть
+perhaps — возможно
+probably — вероятно
+almost — почти
+enough — достаточно
+quite — довольно
+rather — скорее, довольно
+really — действительно
+actually — на самом деле
+certainly — конечно
+definitely — определённо
+suddenly — внезапно
+finally — наконец
+however — однако
+instead — вместо
+therefore — поэтому
+although — хотя
+though — хотя
+unless — если не
+while — пока, в то время как
+until — до тех пор пока
+since — с тех пор, так как
+whether — ли (вводное слово)
+together — вместе
+apart — порознь
+alone — один
+almost — почти
+already — уже
+soon — скоро
+still — всё ещё
+yet — ещё
+again — снова
+between — между
+during — во время
+within — внутри, в пределах
+including — включая
+except — кроме
+besides — кроме
+despite — несмотря на
+according — согласно
+per — за, на
+via — через, посредством
+versus — против
+
+# ---------- Погода: имена месяцев и дней с маленькой буквы тоже ----------
+monday — понедельник
+tuesday — вторник
+wednesday — среда
+thursday — четверг
+friday — пятница
+saturday — суббота
+sunday — воскресенье
+january — январь
+february — февраль
+march — март, марш, маршировать
+april — апрель
+may — май, мочь
+june — июнь
+july — июль
+august — август
+september — сентябрь
+october — октябрь
+november — ноябрь
+december — декабрь
+
+# ---------- Искусство, медиа, технологии ----------
+art — искусство
+artist — художник
+painting — картина, живопись
+picture — картинка, фотография
+image — образ, изображение
+photo — фотография
+camera — фотоаппарат
+video — видео
+film — плёнка, фильм
+movie — фильм
+director — режиссёр, директор
+actor — актёр
+actress — актриса
+scene — сцена
+stage — сцена, этап
+show — шоу, показывать
+concert — концерт
+band — группа (музыкальная), лента
+guitar — гитара
+piano — пианино
+violin — скрипка
+drum — барабан
+singer — певец
+song — песня
+album — альбом
+radio — радио
+television — телевизор
+tv — телевизор
+channel — канал
+news — новости
+newspaper — газета
+newspapers — газеты
+magazine — журнал
+article — статья
+journalist — журналист
+reporter — репортёр
+press — пресса, нажимать
+media — медиа, СМИ
+internet — интернет
+website — сайт
+page — страница
+blog — блог
+email — электронная почта
+password — пароль
+user — пользователь
+login — вход (в систему)
+data — данные
+file — файл
+folder — папка
+program — программа
+software — программное обеспечение
+computer — компьютер
+laptop — ноутбук
+screen — экран
+keyboard — клавиатура
+mouse — мышь
+printer — принтер
+battery — батарея
+cable — кабель
+network — сеть
+server — сервер
+database — база данных
+digital — цифровой
+online — онлайн
+offline — без сети
+download — скачивать
+upload — загружать
+click — щелчок, щёлкать
+button — кнопка, пуговица
+icon — значок
+pixel — пиксель
+game — игра
+robot — робот
+machine — машина, механизм
+device — устройство
+tool — инструмент
+technology — техника, технология
+invention — изобретение
+science — наука
+space — пространство, космос
+planet — планета
+universe — вселенная
+world — мир
+star — звезда
+gravity — гравитация
+atom — атом
+cell — клетка, ячейка
+energy — энергия
+electric — электрический
+electricity — электричество
+power — сила, власть, энергия
+light — свет, лёгкий
+shadow — тень
+color — цвет, красить
+colors — цвета
+paint — краска, красить
+draw — рисовать
+drawing — рисунок
+design — дизайн, проектировать
+style — стиль
+fashion — мода
+shape — форма (очертание)
+size — размер
+form — форма, форма
+circle — круг
+line — линия
+point — точка, смысл
+dot — точка
+edge — край
+center — центр
+side — сторона
+top — верх, верхний
+bottom — низ, нижний
+inside — внутри
+front — перед, фронт
+rear — задний
+half — половина
+whole — целый
+part — часть
+piece — кусок, часть
+pair — пара
+double — двойной
+single — одиночный
+number — число, номер
+numbers — числа
+zero — ноль
+one — один
+two — два
+three — три
+four — четыре
+five — пять
+six — шесть
+seven — семь
+eight — восемь
+nine — девять
+ten — десять
+eleven — одиннадцать
+twelve — двенадцать
+twenty — двадцать
+hundred — сто
+thousand — тысяча
+million — миллион
+billion — миллиард
+first — первый
+second — второй
+third — третий
+fourth — четвёртый
+fifth — пятый
+last — последний
+next — следующий
+previous — предыдущий
+final — последний, окончательный
+order — порядок, заказ
+list — список, перечислять
+row — ряд
+column — колонна, столбец
+group — группа
+set — набор, набор
+type — тип, печатать
+kind — вид, род
+sort — вид, сортировать
+class — класс
+category — категория
+level — уровень
+step — шаг
+stage — этап, сцена
+phase — фаза
+degree — степень
+half — половина
+quarter — четверть
+distance — расстояние
+speed — скорость
+weight — вес
+length — длина
+width — ширина
+size — размер
+amount — количество
+number — число
+count — считать, количество
+total — общий, всего
+average — средний
+extra — дополнительный
+main — главный
+basic — основной
+common — общий, обычный
+usual — обычный
+typical — типичный
+similar — похожий
+different — разный, другой
+same — такой же
+equal — равный
+possible — возможный
+impossible — невозможный
+certain — уверенный, определённый
+sure — уверенный, конечно
+able — способный, могущий
+ready — готовый
+available — доступный
+necessary — необходимый
+important — важный
+useful — полезный
+recent — недавний
+old — старый
+new — новый
+young — молодой
+ancient — древний
+modern — современный
+fresh — свежий
+modern — современный
+historical — исторический
+international — международный
+national — национальный
+local — местный
+private — частный, личный
+personal — личный
+official — официальный
+formal — формальный, официальный
+public — публичный, общественный
+various — различный
+several — несколько
+few — несколько
+other — другой
+certain — некоторый
+
+# ---------- Быт и прочее ----------
+paper — бумага
+tissue — салфетка, ткань
+towel — полотенце
+soap — мыло
+toilet — туалет
+shower — душ
+bathtub — ванна
+faucet — кран
+bucket — ведро
+broom — метла
+mop — швабра
+hammer — молоток
+nail — гвоздь, ноготь
+screw — винт, вкручивать
+screwdriver — отвёртка
+saw — пила, видеть (форма)
+tool — инструмент
+key — ключ
+lock — замок
+rope — верёвка
+string — верёвка, струна
+wire — проволока
+net — сетка
+bag — сумка, мешок
+basket — корзина
+bottle — бутылка
+box — коробка
+card — карточка
+cardboard — картон
+envelope — конверт
+stamp — штамп, марка
+coin — монета
+purse — кошелёк, сумка
+umbrella — зонт
+mirror — зеркало
+clock — часы
+watch — наручные часы
+ladder — стремянка
+stairs — лестница
+elevator — лифт
+garage — гараж
+car — машина
+bus stop — остановка автобуса
+station — станция, вокзал
+airport — аэропорт
+port — порт
+harbor — гавань
+playground — детская площадка
+laundry — стирка
+ironing — глажка
+sewing — шитьё
+thread — нить
+needle — игла
+cloth — ткань
+fabric — ткань, материал
+button — пуговица, кнопка
+zipper — молния (застёжка)
+pocket — карман
+hat — шляпа
+glove — перчатка
+ring — кольцо
+jewel — драгоценность
+diamond — алмаз
+pearl — жемчуг
+gold — золото
+treasure — сокровище
+prize — приз
+award — награда
+medal — медаль
+trophy — трофей
+certificate — сертификат, справка
+license — лицензия, права
+passport — паспорт
+visa — виза
+border — граница
+country — страна
+nation — нация
+state — государство, штат
+government — правительство
+president — президент
+king — король
+queen — королева
+prince — принц
+princess — принцесса
+soldier — солдат
+army — армия
+navy — флот
+police — полиция
+officer — офицер, сотрудник
+firefighter — пожарный
+law — закон
+lawyer — юрист, адвокат
+judge — судья, судить
+court — суд, двор
+trial — судебный процесс, испытание
+crime — преступление
+criminal — преступник
+thief — вор
+steal — красть
+rob — грабить
+murder — убийство, убивать
+prison — тюрьма
+jail — тюрьма
+police — полиция
+guard — охрана, охранять
+safety — безопасность
+emergency — чрезвычайная ситуация
+accident — несчастный случай
+rescue — спасать, спасение
+war — война
+peace — мир
+freedom — свобода
+right — право, правильный
+duty — обязанность, долг
+responsibility — ответственность
+respect — уважение, уважать
+honor — честь
+trust — доверие
+faith — вера
+hope — надежда
+dream — мечта, сон
+goal — цель
+aim — цель
+success — успех
+failure — неудача
+opportunity — возможность, шанс
+chance — шанс, случай
+luck — удача
+risk — риск, рисковать
+choice — выбор
+decision — решение
+mistake — ошибка
+error — ошибка, погрешность
+fault — вина, недостаток
+reason — причина, разум
+purpose — цель, назначение
+advantage — преимущество
+disadvantage — недостаток
+benefit — выгода, польза
+damage — ущерб, повреждать
+effect — эффект, действие
+result — результат
+cause — причина
+consequence — следствие, последствие
+condition — условие, состояние
+situation — ситуация
+event — событие
+incident — происшествие
+action — действие
+activity — деятельность
+behaviour — поведение
+behavior — поведение
+attitude — отношение, позиция
+opinion — мнение
+view — вид, взгляд
+point of view — точка зрения
+advice — совет
+warning — предупреждение
+information — информация
+fact — факт
+detail — деталь, подробность
+secret — секрет, тайный
+mystery — загадка, тайна
+magic — магия, волшебный
+witch — ведьма
+ghost — призрак
+devil — дьявол
+angel — ангел
+heaven — небеса
+hell — ад
+god — бог
+religion — религия
+pray — молиться
+prayer — молитва
+church — церковь
+belief — вера, убеждение
+spirit — дух
+soul — душа
+miracle — чудо
+dog — собака

@@ -11,6 +11,11 @@
   var MODE_OPTION_IDS = { adjacent: 'mode-option-adjacent', any: 'mode-option-any', find: 'mode-option-find' };
   var LEVEL_IDS = { easy: 'level-easy', normal: 'level-normal', hard: 'level-hard' };
   var LEVEL_OPTION_IDS = { easy: 'level-option-easy', normal: 'level-option-normal', hard: 'level-option-hard' };
+  var POS_IDS = { any: 'pos-any', noun: 'pos-noun', verb: 'pos-verb', adjective: 'pos-adjective', adverb: 'pos-adverb' };
+  var POS_OPTION_IDS = {
+    any: 'pos-option-any', noun: 'pos-option-noun', verb: 'pos-option-verb',
+    adjective: 'pos-option-adjective', adverb: 'pos-option-adverb'
+  };
 
   var form = document.getElementById('settings-form');
   var statusBox = document.getElementById('status');
@@ -22,6 +27,8 @@
   var levelSummary = document.getElementById('level-summary');
   var diagonalField = document.getElementById('diagonal-field');
   var saveButton = document.getElementById('btn-save');
+  var posHint = document.getElementById('pos-hint');
+  var posSummary = document.getElementById('pos-summary');
 
   var suppressEvents = false;
   var previewTimer = null;
@@ -97,6 +104,38 @@
       var option = el(LEVEL_OPTION_IDS[level]);
       if (option) option.classList.toggle('selected', settings.difficulty === level);
     });
+    syncPosOptions(settings.partOfSpeech);
+  }
+
+  /* ---------- Часть речи ---------- */
+
+  /** Подпись под выбором: сколько слов словаря подходит под часть речи. */
+  function updatePosSummary(pos) {
+    if (posHint) posHint.textContent = Settings.PARTS_OF_SPEECH[pos].hint;
+    if (!posSummary) return;
+    var count = Settings.countWordsForPos(pos);
+    posSummary.textContent = pos === 'any'
+      ? 'В словаре ' + count + ' ' + window.Util.plural(count, 'слово', 'слова', 'слов') + ' — на поле попадут любые.'
+      : 'Подходит слов: ' + count + '. Только они попадут на поле и будут приниматься в игре.';
+  }
+
+  function syncPosOptions(pos) {
+    Settings.POS_ORDER.forEach(function (code) {
+      var input = el(POS_IDS[code]);
+      if (input) input.checked = (pos === code);
+      var option = el(POS_OPTION_IDS[code]);
+      if (option) option.classList.toggle('selected', pos === code);
+    });
+    updatePosSummary(pos);
+  }
+
+  function readPos() {
+    for (var i = 0; i < Settings.POS_ORDER.length; i++) {
+      var code = Settings.POS_ORDER[i];
+      var input = el(POS_IDS[code]);
+      if (input && input.checked) return code;
+    }
+    return Settings.DEFAULTS.partOfSpeech;
   }
 
   /** Настройки, которые зависят от режима: диагональ и время «Найди слово». */
@@ -147,6 +186,7 @@
     raw.points = points;
     raw.mode = readMode();
     raw.difficulty = readLevel();
+    raw.partOfSpeech = readPos();
     return Settings.normalize(raw);
   }
 
@@ -238,6 +278,7 @@
       rows.push('Время раунда: ' + window.Util.formatTime(settings.roundSeconds));
     }
     rows.push('Длина слова: от ' + settings.minWordLength + ' до ' + settings.maxWordLength + ' букв');
+    rows.push('Часть речи: ' + Settings.posShort(settings.partOfSpeech));
     if (settings.mode === 'adjacent') {
       rows.push('Диагонали: ' + (settings.allowDiagonal ? 'да' : 'нет'));
     }
@@ -256,9 +297,10 @@
   /* ---------- Предпросмотр ---------- */
 
   function getTrie(settings) {
-    var key = settings.minWordLength + '-' + settings.maxWordLength;
+    var key = settings.minWordLength + '-' + settings.maxWordLength + '-' + settings.partOfSpeech;
     if (trieCache.key !== key) {
-      trieCache.trie = GameCore.buildTrie(window.Dictionary.words, settings.minWordLength, settings.maxWordLength);
+      trieCache.trie = GameCore.buildTrie(window.Dictionary.words, settings.minWordLength,
+        settings.maxWordLength, settings.partOfSpeech);
       trieCache.key = key;
     }
     return trieCache.trie;
@@ -284,7 +326,11 @@
     // В «Найди слово» считается не число слов, а загаданное слово.
     if (settings.mode === 'find') {
       previewInfo.textContent = board.target
-        ? 'Загадано слово: ' + board.target.toUpperCase() + '. Его буквы лежат на поле — их и нужно найти.'
+        ? 'Загадано слово: ' + board.target + '. Перевод: ' +
+          (window.Dictionary && window.Dictionary.translationOf(board.target)
+            ? window.Dictionary.translationOf(board.target)
+            : '— (в словаре пока нет)') +
+          '. Его буквы лежат на поле — их и нужно найти.'
         : 'Словарь не дал подходящего слова для такого поля.';
       return;
     }
@@ -296,13 +342,15 @@
       reuseLetters: settings.reuseLetters,
       minLength: settings.minWordLength,
       maxLength: settings.maxWordLength,
+      partOfSpeech: settings.partOfSpeech,
       visitLimit: 200000
     });
     var elapsed = Date.now() - started;
     var count = result.words.length;
     var countText = result.truncated ? 'не меньше ' + count : (count > 999 ? 'больше 999' : String(count));
+    var posTail = settings.partOfSpeech === 'any' ? '' : ' (' + Settings.posShort(settings.partOfSpeech) + ')';
     previewInfo.textContent = 'На этом поле можно собрать ' + countText + ' ' +
-      window.Util.plural(count, 'слово', 'слова', 'слов') + ' (' + elapsed + ' мс).' +
+      window.Util.plural(count, 'слово', 'слова', 'слов') + posTail + ' (' + elapsed + ' мс).' +
       (board.seedWords.length
         ? ' В поле заложено ' + board.seedWords.length + ' ' +
           window.Util.plural(board.seedWords.length, 'слово', 'слова', 'слов') + '.'
@@ -345,6 +393,35 @@
       : 'Изменения применены. В пресет ' + (presets.active + 1) + ' они пока не сохранены.');
   }
 
+  /* ---------- Режимы, которые появятся позже ---------- */
+
+  /**
+   * Карточка «Выучить слова»: видна, но неактивна — включить её нельзя.
+   * Текст берётся из Settings.FUTURE_MODES, поэтому режим достаточно описать там.
+   */
+  function initFutureModes() {
+    Settings.FUTURE_MODE_ORDER.forEach(function (key) {
+      var info = Settings.FUTURE_MODES[key];
+      if (!info) return;
+      var option = el('mode-option-' + key);
+      var input = el('mode-' + key);
+      if (input) {
+        input.disabled = true;
+        input.checked = false;
+      }
+      if (!option) return;
+      option.classList.add('disabled');
+      option.setAttribute('aria-disabled', 'true');
+      option.setAttribute('title', info.note);
+      var badge = el('mode-' + key + '-badge');
+      if (badge) badge.textContent = info.badge;
+      var hint = el('mode-' + key + '-hint');
+      if (hint) hint.textContent = info.hint + ' Запуск пока недоступен.';
+      var title = option.children[0];
+      if (title) title.textContent = info.title;
+    });
+  }
+
   /* ---------- События ---------- */
 
   form.addEventListener('input', onFormEdited);
@@ -366,10 +443,26 @@
     var modeOption = target.closest('.mode-option');
     if (modeOption) {
       var mode = modeOption.getAttribute('data-mode');
+      // Карточки будущих режимов неактивны: они ничего не включают.
+      if (mode && Settings.FUTURE_MODES[mode]) {
+        setStatus('Режим «' + Settings.FUTURE_MODES[mode].title + '» появится в будущем — запуск пока недоступен.');
+        return;
+      }
       if (mode && Settings.MODES[mode]) {
         var withMode = readForm();
         withMode.mode = mode;
         applySettings(withMode, 'Режим: ' + Settings.modeTitle(mode) + '. Изменения применены.');
+      }
+      return;
+    }
+
+    var posOption = target.closest('.pos-option');
+    if (posOption) {
+      var pos = posOption.getAttribute('data-pos');
+      if (pos && Settings.PARTS_OF_SPEECH[pos]) {
+        var withPos = readForm();
+        withPos.partOfSpeech = pos;
+        applySettings(withPos, 'Часть речи: ' + Settings.posTitle(pos) + '. Изменения применены.');
       }
       return;
     }
@@ -425,6 +518,7 @@
   updatePresetCards(initial);
   updateSaveButton();
   updatePreview();
+  initFutureModes();
   setStatus('');
   if (!Settings.storageAvailable()) {
     setStatus('Браузер не разрешает сохранение настроек. Они будут переданы в игру по ссылке — пользуйтесь кнопкой «Играть».');

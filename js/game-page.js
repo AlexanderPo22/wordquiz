@@ -27,7 +27,8 @@
     overWords: document.getElementById('over-words'),
     targetPanel: document.getElementById('target-panel'),
     targetWord: document.getElementById('target-word'),
-    targetBonus: document.getElementById('target-bonus')
+    targetBonus: document.getElementById('target-bonus'),
+    targetTranslation: document.getElementById('target-translation')
   };
 
   var state = {
@@ -144,7 +145,8 @@
       isFindMode()
         ? 'Время на слово: ' + window.Util.formatTime(s.findSeconds)
         : 'Время: ' + window.Util.formatTime(s.roundSeconds),
-      'Длина слова: от ' + s.minWordLength + ' до ' + s.maxWordLength + ' букв'
+      'Длина слова: от ' + s.minWordLength + ' до ' + s.maxWordLength + ' букв',
+      'Часть речи: ' + Settings.posShort(s.partOfSpeech)
     ];
     if (needsNeighbors()) rows.push('Диагонали: ' + (s.allowDiagonal ? 'да' : 'нет'));
     if (isFindMode()) rows.push('Добавка за слово: +' + s.findBonus + ' с');
@@ -199,14 +201,32 @@
 
   /* ---------- Загаданное слово (режим «Найди слово») ---------- */
 
+  /** Перевод слова на русский — из словаря; пустая строка, если перевода нет. */
+  function translationOf(word) {
+    var dict = window.Dictionary;
+    if (!dict || typeof dict.translationOf !== 'function') return '';
+    return dict.translationOf(word);
+  }
+
+  /** Показывает перевод загаданного слова: без него искать смысла не видно. */
+  function showTargetTranslation(word) {
+    if (!els.targetTranslation) return;
+    var ru = translationOf(word);
+    els.targetTranslation.textContent = ru ? 'Перевод: ' + ru : 'Перевод: — (в словаре пока нет)';
+    els.targetTranslation.hidden = !isFindMode();
+    els.targetTranslation.classList.remove('appear');
+    if (ru) els.targetTranslation.classList.add('appear');
+  }
+
   /** Показывает загаданное слово и запускает его появление. */
   function showTarget(word, bonus) {
     state.target = word || null;
     if (!els.targetPanel) return;
     els.targetPanel.hidden = !isFindMode();
     if (!isFindMode()) return;
-    els.targetWord.textContent = (word || '').toUpperCase();
+    els.targetWord.textContent = (word || '');
     if (els.targetBonus) els.targetBonus.textContent = bonus > 0 ? '+' + bonus + ' с' : '';
+    showTargetTranslation(word);
     els.targetWord.classList.remove('appear');
     if (els.targetBonus) els.targetBonus.classList.remove('appear');
     els.targetPanel.classList.remove('appear');
@@ -254,8 +274,14 @@
     state.path = [];
     nextTarget(bonus);
     saveState();
-    setMessage('«' + word.toUpperCase() + '» найдено: +' + points + ' очк.' +
-      (bonus > 0 ? ' и +' + bonus + ' с' : ''), true);
+    setMessage('«' + word + '» найдено: +' + points + ' очк.' +
+      (bonus > 0 ? ' и +' + bonus + ' с' : '') + translationSuffix(word), true);
+  }
+
+  /** « — свет» для сообщений: перевод в конце, если он есть. */
+  function translationSuffix(word) {
+    var ru = translationOf(word);
+    return ru ? ' — ' + ru : '';
   }
 
   /** Новое поле с новым загаданным словом; уже найденные слова не повторяем. */
@@ -363,8 +389,17 @@
       var li = document.createElement('li');
       if (entry === newest) li.className = 'fresh';
       var word = document.createElement('span');
+      word.className = 'found-word';
       word.textContent = entry.word;
+      var ru = translationOf(entry.word);
+      if (ru) {
+        var translation = document.createElement('span');
+        translation.className = 'found-translation';
+        translation.textContent = ru;
+        word.appendChild(translation);
+      }
       var points = document.createElement('span');
+      points.className = 'found-points';
       points.textContent = entry.points + ' очк.';
       li.appendChild(word);
       li.appendChild(points);
@@ -383,7 +418,8 @@
       allowDiagonal: state.settings.allowDiagonal,
       reuseLetters: state.settings.reuseLetters,
       minLength: state.settings.minWordLength,
-      maxLength: state.settings.maxWordLength
+      maxLength: state.settings.maxWordLength,
+      partOfSpeech: state.settings.partOfSpeech
     };
   }
 
@@ -469,14 +505,14 @@
         updateScore();
         flashScore(-state.settings.penaltyForWrong);
       }
-      setMessage(word.toUpperCase() + ': ' + check.message);
+      setMessage(word + ': ' + check.message);
       saveState(); // штраф мог изменить очки
       return;
     }
     if (state.foundSet[word] === true) {
       shakeWord();
       play('wrong');
-      setMessage('Слово «' + word.toUpperCase() + '» уже найдено.');
+      setMessage('Слово «' + word + '» уже найдено.');
       return;
     }
 
@@ -488,7 +524,7 @@
     flashScore(points);
     renderFound();
     play('found');
-    setMessage('«' + word.toUpperCase() + '» принято: +' + points, true);
+    setMessage('«' + word + '» принято: +' + points + translationSuffix(word), true);
     state.path = [];
     refreshSelection();
     saveState();
@@ -564,7 +600,8 @@
         els.hint.textContent = 'За найденное слово добавляется время, а буквы на поле меняются.';
       }
     } else {
-      state.trie = GameCore.buildTrie(window.Dictionary.words, settings.minWordLength, settings.maxWordLength);
+      state.trie = GameCore.buildTrie(window.Dictionary.words, settings.minWordLength,
+        settings.maxWordLength, settings.partOfSpeech);
       // Полный список слов поля — для подсказки и итогов.
       state.possible = GameCore.findAllWords(state.board, state.trie, {
         mode: state.settings.mode,
@@ -572,6 +609,7 @@
         reuseLetters: state.settings.reuseLetters,
         minLength: state.settings.minWordLength,
         maxLength: state.settings.maxWordLength,
+        partOfSpeech: state.settings.partOfSpeech,
         visitLimit: 600000
       });
       if (state.settings.showHint) {
@@ -637,16 +675,18 @@
       isFindMode()
         ? '<div>Найдено слов: <b>' + state.found.length + '</b></div>'
         : '<div>Найдено слов: <b>' + state.found.length + '</b> из ' + totalText + ' возможных</div>',
-      '<div>Лучшее слово: <b>' + (best ? best.word.toUpperCase() + ' (+' + best.points + ')' : '—') + '</b></div>'
+      '<div>Лучшее слово: <b>' + (best ? best.word + ' (+' + best.points + ')' : '—') + '</b></div>'
     ].join('');
     play('end');
 
     var sorted = state.found.slice().sort(function (a, b) { return b.points - a.points || a.word.localeCompare(b.word); });
     var html = '';
     if (sorted.length) {
-      html += '<h3>Ваши слова</h3><table class="results-table"><thead><tr><th>Слово</th><th class="num">Букв</th><th class="num">Очки</th></tr></thead><tbody>';
+      html += '<h3>Ваши слова</h3><table class="results-table"><thead><tr><th>Слово</th><th>Перевод</th><th class="num">Букв</th><th class="num">Очки</th></tr></thead><tbody>';
       sorted.forEach(function (entry) {
-        html += '<tr><td>' + entry.word.toUpperCase() + '</td><td class="num">' + entry.word.length + '</td><td class="num">' + entry.points + '</td></tr>';
+        var ru = translationOf(entry.word);
+        html += '<tr><td>' + entry.word + '</td><td class="translation">' + (ru || '—') +
+          '</td><td class="num">' + entry.word.length + '</td><td class="num">' + entry.points + '</td></tr>';
       });
       html += '</tbody></table>';
     } else {

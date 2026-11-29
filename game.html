@@ -1,27 +1,88 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="paper-bg">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Игра — собери слова</title>
+<title>The Daily Word — Игра</title>
+<!--
+  Газетный вариант страницы игры.
+  Открывается по ссылке /newspaper/game.html (или newspaper/game.html).
+  Разметка и скрипты те же, что у обычной игры: отличается только оформление
+  (css/newspaper.css). Основной дизайн сайта эта папка не трогает.
+-->
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/newspaper.css">
 <script src="js/theme.js"></script>
 <script src="js/sound.js"></script>
 </head>
-<body>
-<div class="page">
+<body class="paper">
 
-  <header class="topbar">
+<!-- marquee:start -->
+<!-- Бегущие строки на фоне: полосы под 35°, соседние едут в разные стороны.
+     Текст в каждой полосе повторён дважды — на этом и держится бесшовный цикл.
+     Здесь лежит один цикл фраз; сколько полос нужно, зависит от размера окна,
+     поэтому лента достраивается скриптом внизу страницы (см. newspaper-marquee).
+     aria-hidden: это оформление, читать его не нужно. -->
+<div class="paper-marquee" aria-hidden="true">
+  <div class="marquee-row"><div class="marquee-run"><span>The Daily Word</span><span>Игровой выпуск</span><span>Соберите слова</span><span>Одно слово в день</span><span>Поле из букв</span><span>Очки за длину слова</span></div><div class="marquee-run"><span>The Daily Word</span><span>Игровой выпуск</span><span>Соберите слова</span><span>Одно слово в день</span><span>Поле из букв</span><span>Очки за длину слова</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>Найдите слово</span><span>Буквы по всему полю</span><span>Время добавляется за находку</span><span>Каждое слово на счёт</span><span>Скорость и внимание</span></div><div class="marquee-run"><span>Найдите слово</span><span>Буквы по всему полю</span><span>Время добавляется за находку</span><span>Каждое слово на счёт</span><span>Скорость и внимание</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>Рядом</span><span>Любые</span><span>Найди слово</span><span>Выучить слова — скоро</span><span>Перевод под словом</span></div><div class="marquee-run"><span>Рядом</span><span>Любые</span><span>Найди слово</span><span>Выучить слова — скоро</span><span>Перевод под словом</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>Словарь английского языка</span><span>Кнопка «Заново»</span><span>Раунд по таймеру</span><span>Итоги в конце выпуска</span><span>Печатается в Лондоне</span></div><div class="marquee-run"><span>Словарь английского языка</span><span>Кнопка «Заново»</span><span>Раунд по таймеру</span><span>Итоги в конце выпуска</span><span>Печатается в Лондоне</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>The Daily Word</span><span>Цена: одно слово</span><span>Крупным шрифтом</span><span>Специальный выпуск</span><span>Редакция рекомендует</span></div><div class="marquee-run"><span>The Daily Word</span><span>Цена: одно слово</span><span>Крупным шрифтом</span><span>Специальный выпуск</span><span>Редакция рекомендует</span></div></div>
+  <div class="marquee-row"><div class="marquee-run"><span>Одно слово в день</span><span>Проверка по словарю</span><span>Поле от 4 до 10</span><span>Три уровня сложности</span><span>Три пресета</span></div><div class="marquee-run"><span>Одно слово в день</span><span>Проверка по словарю</span><span>Поле от 4 до 10</span><span>Три уровня сложности</span><span>Три пресета</span></div></div>
+</div>
+<script>
+  /* Достраивает ленту полос, пока она не закроет весь слой фона. */
+  (function () {
+    var layer = document.querySelector(".paper-marquee");
+    if (!layer) return;
+    var originals = Array.prototype.slice.call(layer.children);
+    if (!originals.length) return;
+    function fill() {
+      /* offsetHeight, а не getBoundingClientRect: слой повёрнут на 35°,
+         и прямоугольник описывает повёрнутый слой целиком. */
+      var rowHeight = originals[0].offsetHeight;
+      if (!rowHeight) return;
+      /* Полосы должны закрыть слой ЦЕЛИКОМ по его собственной высоте.
+         Слой больше окна (250vmax), поэтому полос нужно много. */
+      var need = Math.ceil(layer.offsetHeight / rowHeight) + 2;
+      var index = 0;
+      var guard = need * 3;
+      while (layer.children.length < need && index < guard) {
+        layer.appendChild(originals[index % originals.length].cloneNode(true));
+        index++;
+      }
+    }
+    fill();
+    window.addEventListener("resize", fill);
+  })();
+</script>
+<!-- marquee:end -->
+
+<div class="paper-sheet paper-sheet-game">
+  <header class="masthead masthead-compact">
+    <p class="masthead-top" aria-hidden="true">
+      <span>VOL. I · № 1</span>
+      <span id="paper-date">Лондон</span>
+      <span>Цена: одно слово</span>
+    </p>
+    <h1 class="masthead-title">The Daily Word</h1>
+    <p class="masthead-sub" id="mode-badge">Режим: Рядом</p>
+  </header>
+
+  <div class="paper-bar">
     <div class="brand">
-      <span class="logo" aria-hidden="true">Aa</span>
+      <span class="logo logo-paper" aria-hidden="true">Aa</span>
       <div>
-        <h1>Собери слова</h1>
-        <p class="sub" id="mode-badge">Режим: Рядом</p>
+        <h2 class="brand-title">Собери слова</h2>
+        <p class="sub">Игровой выпуск: соберите слова из букв на поле</p>
       </div>
     </div>
     <div class="buttons">
       <button type="button" id="btn-restart">Заново</button>
       <a class="btn" href="index.html">Настройки</a>
+      <!-- Переход к прежнему оформлению: оно живёт в папке old/ -->
+      <a class="btn paper-old-link" href="old/game.html" id="btn-old">Старая версия</a>
       <button type="button" id="btn-theme" class="theme-toggle" title="Включить тёмную тему" aria-label="Тёмная тема">
         <span class="theme-toggle-icon" id="theme-icon" aria-hidden="true">☀️</span>
         <span class="theme-toggle-text" id="theme-text">Тёмная тема</span>
@@ -31,27 +92,29 @@
         <span class="sound-toggle-text" id="sound-text">Звук</span>
       </button>
     </div>
-  </header>
+  </div>
 
-  <div class="columns">
+  <div class="paper-columns paper-columns-game">
 
-    <div>
-      <div class="scorebar">
+    <div class="paper-main">
+
+      <div class="scorebar paper-scorebar">
         <div class="chip"><span class="chip-label">Очки</span> <span class="value" id="score">0</span><span class="flash" id="flash"></span></div>
         <div class="chip"><span class="chip-label">Время</span> <span class="value timer" id="timer">0:00</span></div>
         <div class="chip"><span class="chip-label">Слов</span> <span class="value" id="word-count">0</span></div>
       </div>
 
-      <div class="target" id="target-panel" hidden>
+      <div class="target paper-target" id="target-panel" hidden>
         <div class="target-head">
           <span class="target-label">Найдите слово</span>
           <span class="target-bonus" id="target-bonus"></span>
         </div>
         <p class="target-word" id="target-word"></p>
+        <p class="target-translation" id="target-translation" hidden></p>
         <p class="target-hint">Буквы можно брать из любых клеток — по порядку, как в слове.</p>
       </div>
 
-      <div class="board" id="board"></div>
+      <div class="board paper-board" id="board"></div>
       <p class="hint" id="hint"></p>
 
       <div class="message" id="message"></div>
@@ -70,25 +133,34 @@
       </p>
     </div>
 
-    <aside>
-      <section class="panel" id="found-panel">
-        <h2>Найденные слова <span class="count" id="found-count">0</span></h2>
+    <aside class="paper-aside">
+      <section class="panel paper-panel" id="found-panel">
+        <h2 class="paper-section">Найденные слова <span class="count" id="found-count">0</span></h2>
         <ul class="found-list" id="found-list"></ul>
       </section>
 
-      <section class="panel">
-        <h2>Правила</h2>
+      <section class="panel paper-panel">
+        <h2 class="paper-section">Правила</h2>
         <div class="rules" id="rules"></div>
+      </section>
+
+      <section class="paper-quote" aria-hidden="true">
+        <p>«Каждое найденное слово — строка завтрашнего номера».</p>
+        <p class="paper-quote-sign">— редакция</p>
       </section>
     </aside>
 
   </div>
 
-  <div class="page-foot" id="page-foot" aria-hidden="true"><span></span><span></span><span></span></div>
+  <footer class="paper-foot">
+    <span aria-hidden="true">◆</span>
+    <span>The Daily Word · игровой выпуск · <a class="paper-link-main" href="old/game.html">← старая версия игры</a></span>
+    <span aria-hidden="true">◆</span>
+  </footer>
 </div>
 
 <div class="overlay" id="round-over" hidden>
-  <div class="dialog">
+  <div class="dialog paper-dialog">
     <h2 id="over-title">Раунд завершён</h2>
     <div id="over-summary"></div>
     <div id="over-words"></div>
@@ -105,5 +177,17 @@
 <script src="js/game-core.js"></script>
 <script src="js/game-state.js"></script>
 <script src="js/game-page.js"></script>
+<script>
+  /* Газетная шапка: дата выпуска — сегодняшняя, как в настоящей газете. */
+  (function () {
+    var el = document.getElementById('paper-date');
+    if (!el) return;
+    var days = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+    var months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+      'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    var now = new Date();
+    el.textContent = 'Лондон, ' + days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()];
+  })();
+</script>
 </body>
 </html>

@@ -1,0 +1,926 @@
+/* ============================================================================
+   Газетное оформление — только для копий в папке newspaper/.
+   Подключается ПОСЛЕ css/style.css и полностью его перекрывает: базовые стили
+   остаются рабочими, поэтому страницы продолжают работать, даже если этот
+   файл не загрузится.
+
+   Лондонская газета начала XX века: плотная антиква с засечками, бумажный фон,
+   сдержанная чёрно-белая гамма, линейки вместо скруглений, врезные цитаты и
+   мелкие детали — колонтитул, дата выпуска, буквица.
+   ============================================================================ */
+
+/* Шрифты: засечки для текста, антиква с высоким контрастом для заголовков.
+   Ни одного файла шрифта не скачиваем — берём то, что есть в системе. */
+:root {
+  --paper-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+    Georgia, "Times New Roman", "Liberation Serif", serif;
+  --paper-display: "Playfair Display", "Bodoni MT", "Didot", "Iowan Old Style",
+    "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --paper-black: #17140f;
+  --paper-ink: #241f18;
+  --paper-soft: #5d5546;
+  --paper-faint: #8a8172;
+  --paper-bg: #e8e0cd;
+  --paper-sheet: #f6f1e3;
+  /* Лист чуть просвечивает, чтобы строки фона читались сквозь бумагу */
+  --paper-sheet-veil: rgba(246, 241, 227, 0.88);
+  --paper-sheet-2: #efe8d6;
+  --paper-rule: #c3b9a1;
+  --paper-rule-strong: #8f856c;
+  --paper-accent: #6b1d1d;
+  --paper-accent-soft: #f0e2dd;
+  --paper-shadow: 0 1px 0 rgba(23, 20, 15, 0.08), 0 10px 24px rgba(23, 20, 15, 0.16);
+
+  /* Бегущие строки на фоне: цвет и линейки подбираются под бумагу */
+  --paper-marquee-ink: #8a7c60;
+  --paper-marquee-rule: rgba(120, 96, 56, 0.45);
+  /* Высота одной полосы бегущей строки */
+  --marquee-row: 34px;
+
+  /* Общие роли проекта перекрашиваем под газету: остальные правила css/style.css
+     читают именно эти переменные и автоматически становятся «бумажными». */
+  --bg: var(--paper-bg);
+  --card: var(--paper-sheet);
+  --ink: var(--paper-ink);
+  --muted: var(--paper-soft);
+  --line: var(--paper-rule);
+  --accent: var(--paper-accent);
+  --accent-rgb: 107, 29, 29;
+  --accent-soft: var(--paper-accent-soft);
+  --accent-tint: #f6ebe7;
+  --accent-ink: #56201c;
+  --accent-hover: #571616;
+  --accent-top: #833232;
+  --accent-btn-top: #7d2727;
+  --accent-deep: #4d1212;
+  --on-accent: #fbf7ec;
+  --ink-soft: #3d372c;
+  --muted-2: #a29883;
+  --surface: #f2ecdb;
+  --surface-2: #ece5d2;
+  --surface-3: #e9e1cd;
+  --line-soft: #cec4ac;
+  --line-strong: #a99e85;
+  --line-accent: #b08a86;
+  --line-hover: #b9af97;
+  --grid-dot: transparent;
+  --scroll-thumb: #c3b9a1;
+  --radius: 2px;
+  --shadow: none;
+  --shadow-hover: 0 2px 0 rgba(23, 20, 15, 0.1);
+  --shadow-dialog: 0 20px 50px rgba(23, 20, 15, 0.4);
+  --shadow-logo: none;
+
+  /* Буквы игры — тот же шрифт с засечками: в нём i и l различимы ещё заметнее */
+  --letter-font: var(--paper-serif);
+}
+
+/* Тёмный вариант газеты: та же бумага, только ночной выпуск. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper-black: #f2ecdc;
+  --paper-ink: #e6dfcd;
+  --paper-soft: #b3a98f;
+  --paper-faint: #8a8172;
+  --paper-bg: #16130f;
+  --paper-sheet: #1e1a15;
+  /* Ночной выпуск: лист тоже просвечивает */
+  --paper-sheet-veil: rgba(30, 26, 21, 0.9);
+  --paper-sheet-2: #241f19;
+  --paper-rule: #453d31;
+  --paper-rule-strong: #6b5f4c;
+  --paper-accent: #e0a094;
+  --paper-accent-soft: #33231f;
+
+  /* Ночной выпуск: строки светлее фона, чтобы их было видно */
+  --paper-marquee-ink: #9a8d6f;
+  --paper-marquee-rule: rgba(180, 160, 110, 0.35);
+
+  --bg: var(--paper-bg);
+  --card: var(--paper-sheet);
+  --ink: var(--paper-ink);
+  --muted: var(--paper-soft);
+  --line: var(--paper-rule);
+  --accent: var(--paper-accent);
+  --accent-rgb: 224, 160, 148;
+  --accent-soft: #33231f;
+  --accent-tint: #2b1e1a;
+  --accent-ink: #eab9ae;
+  --accent-hover: #eeb4a7;
+  --accent-top: #eeb4a7;
+  --accent-btn-top: #e9ab9e;
+  --accent-deep: #c98a7d;
+  --on-accent: #1e1a15;
+  --ink-soft: #cfc7b4;
+  --muted-2: #7a7261;
+  --surface: #241f19;
+  --surface-2: #29241d;
+  --surface-3: #221d18;
+  --line-soft: #3d362b;
+  --line-strong: #554b3c;
+  --line-accent: #6d5348;
+  --line-hover: #4a4235;
+  --grid-dot: transparent;
+  --scroll-thumb: #453d31;
+  --overlay: rgba(8, 6, 4, 0.72);
+  --shadow-dialog: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Лист бумаги ---------- */
+
+/* Краску бумаги держит <html>, а не <body>: слой бегущих строк лежит ПОД
+   страницей (z-index: 0), и непрозрачный фон body перекрывал бы его целиком,
+   оставляя строки видными только в узкой полосе сверху. Поэтому фон body
+   прозрачный, а пятна бумаги и цвет — на html. */
+html.paper-bg {
+  background-color: var(--paper-bg);
+  background-image:
+    /* следы времени на бумаге: очень бледные пятна */
+    radial-gradient(520px 220px at 8% 4%, rgba(120, 96, 56, 0.10), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(460px 200px at 92% 12%, rgba(120, 96, 56, 0.08), rgba(0, 0, 0, 0) 72%),
+    radial-gradient(600px 300px at 50% 100%, rgba(120, 96, 56, 0.10), rgba(0, 0, 0, 0) 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  /* фон не должен прокручиваться вместе с листом */
+  min-height: 100%;
+}
+
+body.paper {
+  /* Фон прозрачный: иначе он закрывает слой бегущих строк */
+  background: transparent;
+  color: var(--paper-ink);
+  font-family: var(--paper-serif);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Бегущие строки должны быть видны между листом и краем окна и над фоном. */
+
+/* ---------- Бегущие строки (фон) ----------
+   Позади листа, под углом 35°, полосы с газетным текстом. Соседние полосы
+   едут в разные стороны. Каждая полоса содержит текст дважды (две группы по
+   .marquee-run), и сдвиг идёт ровно на -50% ширины — поэтому в момент стыка
+   на месте конца стоит начало, и шва не видно.
+
+   Слой заведомо больше окна: он повёрнут, поэтому должен накрывать углы.
+   Полосы идут подряд с фиксированной высотой, а сколько их нужно — зависит
+   от размера окна, поэтому лента повторяется скриптом (см. newspaper.js):
+   он докладывает полосы, пока они не закроют слой целиком. Лист бумаги
+   непрозрачный, так что строки читаются только на полях вокруг него. */
+
+.paper-marquee {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  /* vmax — бо́льшая сторона окна: слоя такого размера хватает при повороте
+     на 35° для любого соотношения сторон. Считаем от vmax, а не от 100vw,
+     иначе широкая полоса растягивала бы страницу по горизонтали.
+     Слой не обрезает себя по overflow: после поворота его видимый габарит
+     больше собственной высоты, и обрезка срезала бы полосы по краям —
+     именно из-за этого фон казался заполненным только слева. Вместо этого
+     слой просто лежит под страницей, а окно обрезает его само. */
+  width: 250vmax;
+  height: 250vmax;
+  margin: -125vmax 0 0 -125vmax;
+  /* Полосы уложены в столбик: одна под другой, без переносов */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  transform: rotate(35deg);
+  transform-origin: center center;
+  pointer-events: none;
+  user-select: none;
+  /* Слой выше фона страницы (фон html/body), но ниже листа бумаги (z-index: 1).
+     Иначе непрозрачный фон перекрывает строки, и они видны только там,
+     где страница ещё не началась. */
+  z-index: 0;
+  color: var(--paper-marquee-ink);
+  opacity: 0.5;
+}
+
+.marquee-row {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  /* Полоса не сжимается: её высота задана жёстко, лишние уходят за край */
+  flex: 0 0 auto;
+  height: var(--marquee-row, 34px);
+  overflow: hidden;
+  /* мягко гасим края полосы, чтобы обрыв текста не бросался в глаза */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+.marquee-run {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 2.2em;
+  padding-right: 2.2em;
+  white-space: nowrap;
+  font-family: var(--paper-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  line-height: 2.1;
+  will-change: transform;
+}
+
+/* нечётные полосы едут влево, чётные — вправо */
+.paper-marquee .marquee-row:nth-child(odd) .marquee-run { animation: marquee-left var(--marquee-speed, 70s) linear infinite; }
+.paper-marquee .marquee-row:nth-child(even) .marquee-run { animation: marquee-right var(--marquee-speed, 70s) linear infinite; }
+
+@keyframes marquee-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-right {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* Тонкие пунктирные линейки между строками — как разделители в газете */
+.marquee-row + .marquee-row { border-top: 1px solid var(--paper-marquee-rule); }
+
+/* Разделитель между словами в строке */
+.marquee-run span + span::before {
+  content: "◆";
+  margin-right: 2.2em;
+  font-size: 0.6em;
+  vertical-align: 0.25em;
+  letter-spacing: 0;
+  color: var(--paper-marquee-rule);
+}
+
+/* Лист и всё содержимое — над строками.
+   Лист не занимает всю ширину окна: по краям остаются поля, где видны
+   бегущие строки. */
+.paper-sheet {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  /* Поля вокруг листа: в них видны бегущие строки. Чем шире окно, тем
+     заметнее поля, но на узком экране они не должны съедать место. */
+  margin: clamp(14px, 3vmin, 34px) auto;
+  padding: 26px 28px 30px;
+  /* Лист просвечивает: бегущие строки на фоне видно сквозь бумагу, как
+     водяной знак. Так они заметны по всей странице, а не только на полях,
+     и текст листа остаётся полностью читаемым. */
+  background-color: var(--paper-sheet-veil);
+  border: 1px solid var(--paper-rule-strong);
+  box-shadow: var(--paper-shadow);
+  /* Бумага: волокна в двух направлениях, лёгкая неровность тона и потёртые
+     края — у настоящего листа они темнее середины. */
+  background-image:
+    /* волокна по горизонтали и вертикали */
+    repeating-linear-gradient(0deg, rgba(23, 20, 15, 0.020) 0 1px, rgba(0, 0, 0, 0) 1px 3px),
+    repeating-linear-gradient(90deg, rgba(23, 20, 15, 0.016) 0 1px, rgba(0, 0, 0, 0) 1px 4px),
+    /* редкие длинные волокна — «шершавость» заметнее у краёв */
+    repeating-linear-gradient(88deg, rgba(120, 96, 56, 0.05) 0 2px, rgba(0, 0, 0, 0) 2px 9px),
+    /* пятна времени */
+    radial-gradient(420px 180px at 12% 6%, rgba(120, 96, 56, 0.07), rgba(0, 0, 0, 0) 70%),
+    radial-gradient(380px 160px at 88% 92%, rgba(120, 96, 56, 0.06), rgba(0, 0, 0, 0) 72%),
+    /* затемнение по краям листа */
+    linear-gradient(90deg, rgba(120, 96, 56, 0.10) 0, rgba(0, 0, 0, 0) 3%, rgba(0, 0, 0, 0) 97%, rgba(120, 96, 56, 0.10) 100%),
+    linear-gradient(180deg, rgba(120, 96, 56, 0.09) 0, rgba(0, 0, 0, 0) 2.5%, rgba(0, 0, 0, 0) 97.5%, rgba(120, 96, 56, 0.10) 100%);
+  background-blend-mode: normal;
+}
+
+/* Обрез листа: тонкая внутренняя линия у самого края — как у печатного листа */
+.paper-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--paper-rule);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Неровный обрез настоящего листа: по краям листа идут редкие зазубрины */
+.paper-sheet::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(2px 2px at 12% 0, var(--paper-bg) 50%, rgba(0, 0, 0, 0) 51%),
+    radial-gradient(2px 2px at 38% 0, var(--paper-bg) 50%, rgba(0, 0, 0, 0) 51%),
+    radial-gradient(3px 2px at 72% 0, var(--paper-bg) 50%, rgba(0, 0, 0, 0) 51%),
+    radial-gradient(2px 2px at 91% 0, var(--paper-bg) 50%, rgba(0, 0, 0, 0) 51%),
+    radial-gradient(2px 2px at 0 22%, var(--paper-bg) 50%, rgba(0, 0, 0, 0) 51%),
+    radial-gradient(2px 2px at 0 58%, var(--paper-bg) 50%, rgba(0, 0, 0, 0) 51%),
+    radial-gradient(3px 2px at 0 84%, var(--paper-bg) 50%, rgba(0, 0, 0, 0) 51%);
+  background-repeat: no-repeat;
+}
+
+/* Оттиск: буквы чуть «въедаются» в бумагу — мягкая тень у текста листа.
+   Крупный набор печатается заметнее, поэтому у заголовков оттиск сильнее. */
+.paper-sheet { text-shadow: 0 0 0.4px rgba(23, 20, 15, 0.22); }
+
+.masthead-title,
+.headline,
+.brand-title,
+.paper-section,
+.target-word {
+  text-shadow: 0 0 0.6px rgba(23, 20, 15, 0.3);
+}
+
+/* ---------- Шапка-колонтитул ---------- */
+
+.masthead { text-align: center; margin-bottom: 12px; }
+
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--paper-rule);
+  color: var(--paper-soft);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.masthead-title {
+  margin: 2px 0 0;
+  font-family: var(--paper-display);
+  font-size: clamp(34px, 7vw, 62px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--paper-black);
+  text-transform: none;
+}
+
+.masthead-compact .masthead-title { font-size: clamp(28px, 5vw, 46px); }
+
+.masthead-sub {
+  margin: 6px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 3px double var(--paper-rule-strong);
+  color: var(--paper-soft);
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.masthead-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.masthead-rule span {
+  width: 6px;
+  height: 6px;
+  background: var(--paper-black);
+  transform: rotate(45deg);
+}
+
+.masthead-rule span:nth-child(2) { width: 9px; height: 9px; }
+
+/* ---------- Полоса с кнопками ---------- */
+
+.paper-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 18px;
+  padding: 8px 0;
+  border-top: 1px solid var(--paper-rule);
+  border-bottom: 3px double var(--paper-rule-strong);
+}
+
+.paper-bar .brand { display: flex; gap: 10px; align-items: center; }
+
+.brand-title {
+  margin: 0;
+  font-family: var(--paper-display);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--paper-black);
+}
+
+.paper-bar .sub { margin: 1px 0 0; color: var(--paper-soft); font-size: 12px; font-style: italic; }
+
+/* Логотип вместо плитки — газетная печать */
+.logo-paper {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid var(--paper-black);
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper-black);
+  font-family: var(--paper-display);
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0;
+  box-shadow: none;
+}
+
+/* ---------- Колонки ---------- */
+
+.paper-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 330px);
+  gap: 16px;
+  align-items: start;
+}
+
+.paper-columns-game { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); }
+
+@media (max-width: 900px) {
+  .paper-columns { grid-template-columns: 1fr; }
+}
+
+/* Передовица: во всю ширину листа, текст в две колонки — как в газете.
+   Раньше подводка стояла отдельной колонкой и под ней оставалась пустота. */
+.paper-lead {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 3px double var(--paper-rule-strong);
+}
+
+.dateline {
+  margin: 0 0 6px;
+  color: var(--paper-soft);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.headline {
+  margin: 0 0 8px;
+  font-family: var(--paper-display);
+  font-size: clamp(22px, 3.4vw, 32px);
+  font-weight: 800;
+  line-height: 1.12;
+  color: var(--paper-black);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.standfirst {
+  margin: 0;
+  color: var(--paper-ink);
+  font-size: 16px;
+  line-height: 1.5;
+  /* газетная подводка в две колонки на широком экране */
+  columns: 2;
+  column-gap: 26px;
+  column-rule: 1px solid var(--paper-rule);
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Первая буква абзаца — как буквица в газете */
+.standfirst::first-letter {
+  float: left;
+  margin: 4px 8px 0 0;
+  padding: 2px 6px;
+  border: 1px solid var(--paper-black);
+  font-family: var(--paper-display);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 0.86;
+  color: var(--paper-black);
+}
+
+/* ---------- Карточки-заметки ---------- */
+
+.paper-panel {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--paper-rule);
+  border-radius: 0;
+  background: var(--paper-sheet);
+  box-shadow: none;
+}
+
+.paper-panel:hover { border-color: var(--paper-rule-strong); box-shadow: none; }
+
+/* Заголовки разделов: маленькая прописная строка с линейками по бокам */
+.paper-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-family: var(--paper-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-black);
+}
+
+.paper-section::before,
+.paper-section::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--paper-rule);
+}
+
+/* Метка-квадратик из style.css здесь лишняя — вместо неё линейки */
+.paper-panel .paper-section::before { flex: 0 0 22px; height: 1px; border-radius: 0; background: var(--paper-black); opacity: 1; }
+
+/* Счётчик найденных слов — как цифра в наборе: чёрная плашка, не точка */
+.paper-panel .count {
+  min-width: 24px;
+  height: 24px;
+  margin: 0 2px 0 0;
+  border-radius: 0;
+  background: var(--paper-black);
+  color: var(--paper-sheet);
+  font-family: var(--paper-display);
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+/* ---------- Варианты выбора ---------- */
+
+.paper-settings .option,
+.paper-panel .option {
+  border-radius: 0;
+  border: 1px solid var(--paper-rule);
+  background: var(--paper-sheet-2);
+  box-shadow: none;
+}
+
+.paper-panel .option:hover { border-color: var(--paper-rule-strong); background: var(--paper-sheet); }
+
+.paper-panel .option.selected {
+  border-color: var(--paper-black);
+  background: var(--paper-sheet);
+  box-shadow: inset 3px 0 0 var(--paper-black);
+}
+
+.paper-panel .option.selected .option-title { color: var(--paper-black); }
+.paper-panel .option-title { font-family: var(--paper-display); font-weight: 700; }
+.paper-panel .option-hint { font-size: 13px; font-style: italic; }
+
+.mode-option-future {
+  border-style: dashed;
+  background: var(--surface-2);
+}
+
+.mode-option-future .option-title { color: var(--paper-faint); }
+
+/* В газете карточки режимов стоят в два столбца: подсказка будущего режима
+   длинная, и в четыре колонки её карточка вытягивала ряд вниз пустотой. */
+.paper-settings .mode-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Подпись режима дублировала бы текст карточки — в газете её нет.
+   Элемент остаётся в разметке: к нему обращается скрипт страницы. */
+.paper-settings #mode-hint { display: none; }
+
+/* Части речи: 5 карточек в ряд из 3 — последняя не остаётся одна.
+   В газете они идут по три, и ряд заполняется без дыры справа. */
+.paper-settings .pos-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.paper-settings .pos-option:last-child { grid-column: span 2; }
+
+@media (max-width: 620px) {
+  .paper-settings .mode-options,
+  .paper-settings .pos-options { grid-template-columns: 1fr; }
+  .paper-settings .pos-option:last-child { grid-column: auto; }
+}
+
+/* Ряды карточек в газете плотнее — «воздуха» и без того хватает */
+.paper-settings .options { gap: 8px; }
+
+.option-badge {
+  border-radius: 0;
+  border: 1px solid var(--paper-rule-strong);
+  background: transparent;
+  color: var(--paper-soft);
+  font-family: var(--paper-serif);
+  letter-spacing: 0.14em;
+}
+
+/* ---------- Поля формы ---------- */
+
+.paper-panel input[type="number"],
+.paper-panel select {
+  border-radius: 0;
+  border: 1px solid var(--paper-rule-strong);
+  background: var(--paper-sheet-2);
+  font-family: var(--paper-serif);
+}
+
+.paper-panel input[type="number"]:focus,
+.paper-panel select:focus {
+  border-color: var(--paper-black);
+  box-shadow: none;
+  outline: 1px solid var(--paper-black);
+  outline-offset: 1px;
+}
+
+.paper-panel input[type="checkbox"] { accent-color: var(--paper-black); }
+
+.paper-panel .advanced > summary { color: var(--paper-black); font-family: var(--paper-display); letter-spacing: 0.06em; }
+.paper-panel .advanced > summary::before { content: "¶ "; color: var(--paper-soft); }
+.paper-panel .advanced[open] > summary::before { content: "¶ "; }
+
+/* ---------- Кнопки ---------- */
+
+.paper-panel button,
+.paper-bar button,
+.paper-bar .btn,
+.card-buttons button {
+  border-radius: 0;
+  border: 1px solid var(--paper-black);
+  background: transparent;
+  color: var(--paper-black);
+  font-family: var(--paper-serif);
+  letter-spacing: 0.02em;
+}
+
+.paper-bar button:hover,
+.paper-bar .btn:hover,
+.card-buttons button:hover,
+.paper-panel button:hover {
+  background: var(--paper-black);
+  color: var(--paper-sheet);
+  border-color: var(--paper-black);
+}
+
+.paper-panel button.primary,
+.card-buttons button.primary {
+  background: var(--paper-black);
+  border-color: var(--paper-black);
+  color: var(--paper-sheet);
+  font-weight: 700;
+  box-shadow: none;
+  letter-spacing: 0.06em;
+}
+
+.paper-panel button.primary:hover,
+.card-buttons button.primary:hover {
+  background: var(--paper-accent);
+  border-color: var(--paper-accent);
+  color: #fbf7ec;
+}
+
+.card-buttons { padding-top: 4px; border-top: 3px double var(--paper-rule-strong); }
+
+/* ---------- Поле с буквами ---------- */
+
+.paper-board { gap: 4px; max-width: 440px; }
+
+.paper-board .cell,
+.paper-panel .board.preview .cell {
+  border-radius: 0;
+  border: 1px solid var(--paper-rule-strong);
+  background: var(--paper-sheet-2);
+  box-shadow: none;
+  font-family: var(--paper-serif);
+  font-weight: 700;
+  color: var(--paper-black);
+}
+
+.paper-board .cell:hover { background: var(--paper-sheet); border-color: var(--paper-black); }
+
+.paper-board .cell.selected {
+  background: var(--paper-black);
+  border-color: var(--paper-black);
+  color: var(--paper-sheet);
+}
+
+.paper-board .cell.last {
+  background: var(--paper-accent);
+  border-color: var(--paper-accent);
+  color: #fbf7ec;
+}
+
+.paper-board .cell.allowed {
+  background: var(--paper-accent-soft);
+  border-color: var(--paper-accent);
+}
+
+/* Плотная заливка выбранных букв из style.css — в газете она не нужна */
+.paper-board:has(.cell.blocked, .cell.allowed) .cell.selected:not(.last):not(.invalid) {
+  background: var(--paper-black);
+  border-color: var(--paper-black);
+  box-shadow: none;
+  color: var(--paper-sheet);
+}
+
+.paper-board .cell.invalid {
+  background: var(--paper-accent-soft);
+  border-color: var(--paper-accent);
+  color: var(--paper-accent);
+}
+
+/* Порядковый номер буквы — как сноска в наборе */
+.paper-board .cell.selected::after { font-family: var(--paper-serif); opacity: 0.85; }
+
+/* ---------- Показатели раунда ---------- */
+
+.paper-scorebar { gap: 0; margin-bottom: 14px; }
+
+.paper-scorebar .chip {
+  border-radius: 0;
+  border: 1px solid var(--paper-rule-strong);
+  border-right-width: 0;
+  background: var(--paper-sheet-2);
+  box-shadow: none;
+  padding: 6px 14px;
+}
+
+.paper-scorebar .chip:last-child { border-right-width: 1px; }
+
+.paper-scorebar .chip-label { font-family: var(--paper-serif); letter-spacing: 0.14em; }
+.paper-scorebar .chip-label::before { display: none; }
+.paper-scorebar .chip .value { font-family: var(--paper-display); font-size: 19px; }
+
+/* ---------- Загаданное слово ---------- */
+
+.paper-target {
+  border-radius: 0;
+  border: 1px solid var(--paper-black);
+  border-left-width: 4px;
+  background: var(--paper-sheet-2);
+  box-shadow: none;
+}
+
+.paper-target::after { display: none; }
+
+.paper-target .target-label {
+  font-family: var(--paper-display);
+  font-weight: 700;
+  color: var(--paper-black);
+}
+
+.paper-target .target-word {
+  font-family: var(--paper-display);
+  color: var(--paper-black);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+}
+
+.paper-target .target-translation { font-style: italic; color: var(--paper-ink); }
+.paper-target .target-bonus { color: var(--paper-accent); font-family: var(--paper-display); }
+
+/* ---------- Слово и сообщения ---------- */
+
+.paper-sheet .current-word {
+  border-radius: 0;
+  border: 1px dashed var(--paper-rule-strong);
+  background: var(--paper-sheet-2);
+  font-family: var(--paper-serif);
+  color: var(--paper-black);
+}
+
+.paper-sheet .current-word.invalid {
+  border-style: solid;
+  border-color: var(--paper-accent);
+  background: var(--paper-accent-soft);
+  color: var(--paper-accent);
+}
+
+.paper-sheet .message { font-size: 15px; color: var(--paper-accent); }
+.paper-sheet .message.ok { color: #3f6134; }
+.paper-sheet .message:not(:empty)::before { content: "❧"; }
+.paper-sheet .message.ok:not(:empty)::before { content: "✓"; color: #3f6134; }
+.paper-sheet .message:not(.ok):not(:empty)::before { content: "✗"; color: var(--paper-accent); }
+.paper-sheet .status:not(:empty)::before { content: "❧"; }
+.paper-sheet .hint { font-size: 14px; font-style: italic; }
+
+/* ---------- Списки ---------- */
+
+.paper-panel .found-list { border-radius: 0; border: 1px solid var(--paper-rule-strong); }
+
+.paper-panel .found-list li {
+  border-bottom: 1px solid var(--paper-rule);
+  font-family: var(--paper-serif);
+}
+
+.paper-panel .found-list li:nth-child(odd) { background: var(--paper-sheet-2); }
+
+.paper-panel .rules { font-size: 14px; }
+
+.paper-panel .rules div {
+  padding-bottom: 3px;
+  border-bottom: 1px dotted var(--paper-rule);
+}
+
+/* Врезная цитата — как в газетной колонке */
+.paper-quote {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-top: 3px double var(--paper-rule-strong);
+  border-bottom: 3px double var(--paper-rule-strong);
+  text-align: center;
+}
+
+.paper-quote p {
+  margin: 0;
+  font-family: var(--paper-display);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--paper-ink);
+}
+
+.paper-quote-sign {
+  margin-top: 6px !important;
+  color: var(--paper-faint);
+  font-family: var(--paper-serif);
+  font-size: 11px !important;
+  font-style: normal !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Подвал ---------- */
+
+.paper-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 3px double var(--paper-rule-strong);
+  color: var(--paper-soft);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.paper-foot span[aria-hidden] { color: var(--paper-accent); font-size: 9px; }
+
+/* Точки-разделители из style.css на газетных страницах не нужны */
+.paper .page-foot { display: none; }
+
+a.paper-link-main { color: var(--paper-accent); text-decoration: underline; }
+
+/* Кнопка «Старая версия»: в газете она набрана как обычная газетная ссылка,
+   но стоит в ряду кнопок шапки, поэтому наследует их оформление. */
+.paper-bar .paper-old-link { letter-spacing: 0.02em; }
+
+/* ---------- Итоги раунда ---------- */
+
+.overlay .paper-dialog {
+  border-radius: 0;
+  border: 1px solid var(--paper-black);
+  background: var(--paper-sheet);
+  box-shadow: var(--shadow-dialog);
+}
+
+.paper-dialog::before { display: none !important; }
+
+.paper-dialog h2 {
+  padding-bottom: 6px;
+  border-bottom: 3px double var(--paper-rule-strong);
+  font-family: var(--paper-display);
+  font-weight: 800;
+}
+
+.paper-dialog .results-table { font-family: var(--paper-serif); }
+.paper-dialog .results-table th {
+  border-bottom: 1px solid var(--paper-black);
+  color: var(--paper-black);
+  letter-spacing: 0.14em;
+}
+
+.paper-dialog .results-table td { border-bottom: 1px dotted var(--paper-rule); }
+.paper-dialog .results-table td:first-child { font-weight: 700; }
+.paper-dialog .results-table td.translation { font-style: italic; }
+
+.paper-dialog .results-table th.num,
+.paper-dialog .results-table td.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Телефоны ---------- */
+
+@media (max-width: 620px) {
+  .paper-sheet { margin: 8px; padding: 16px 14px 20px; }
+  .masthead-top { font-size: 10px; letter-spacing: 0.08em; }
+  .paper-bar { gap: 8px; }
+  .paper-lead { display: none; }
+  .standfirst::first-letter { font-size: 34px; }
+  .paper-scorebar .chip { padding: 6px 10px; }
+  .paper-columns-game { grid-template-columns: 1fr; }
+}
+
+/* Уважаем «меньше движения» — газете анимации и не нужны */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

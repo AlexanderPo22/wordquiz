@@ -85,12 +85,10 @@
 
   /** Слова-кандидаты для «словарного» заполнения поля. */
   function candidateWords(settings, maxPlaceable) {
-    var dict = root.Dictionary;
-    if (!dict) return [];
+    if (!root.Dictionary) return [];
     var pool = [];
     for (var len = settings.minWordLength; len <= maxPlaceable; len++) {
-      var bucket = dict.byLength[len];
-      if (bucket) pool = pool.concat(bucket);
+      pool = pool.concat(wordsForLength(len, settings));
     }
     return pool;
   }
@@ -101,7 +99,19 @@
     return out;
   }
 
-  /** Режимы, где соседство клеток не важно: буквы берутся откуда угодно. */
+  /** Слова-кандидаты для заполнения поля с учётом выбранной части речи. */
+  function wordsForLength(len, settings) {
+    var dict = root.Dictionary;
+    if (!dict || !dict.byLength) return [];
+    var bucket = dict.byLength[len] || [];
+    var pos = settings ? settings.partOfSpeech : 'any';
+    if (!pos || pos === 'any') return bucket;
+    var settingsApi = root.Settings;
+    if (!settingsApi || typeof settingsApi.matchesPos !== 'function') return bucket;
+    return bucket.filter(function (word) { return settingsApi.matchesPos(word, pos); });
+  }
+
+  /** Режим «найди слово» и «любые» раскидывают слова по полю, а не кладут цепочкой. */
   function isFreeOrder(mode) {
     return mode === 'any' || mode === 'find';
   }
@@ -121,11 +131,20 @@
     var guard = 80;
     while (guard-- > 0) {
       var len = root.Util.randInt(rng, lo, maxLen);
-      var bucket = dict.byLength[len];
-      if (!bucket || !bucket.length) continue;
+      var bucket = wordsForLength(len, settings);
+      if (!bucket.length) continue;
       var word = bucket[Math.floor(rng() * bucket.length)];
       if (avoid && avoid[word] === true) continue;
       return word;
+    }
+    // В выбранной части речи может не быть слов нужной длины: тогда берём
+    // любое подходящее слово из всей разрешённой длины, иначе — любое слово.
+    for (var len2 = maxLen; len2 >= minLen; len2--) {
+      var any = wordsForLength(len2, settings);
+      if (!any.length) continue;
+      var candidate = any[Math.floor(rng() * any.length)];
+      if (avoid && avoid[candidate] === true && any.length > 1) continue;
+      return candidate;
     }
     return null;
   }
@@ -143,15 +162,14 @@
    * Режим «любые буквы»: слова не выкладываются цепочкой, а просто рассыпаются
    * по свободным клеткам — важно лишь, чтобы все их буквы были на поле.
    */
-  function scatterWords(letters, wanted, minLength, maxPlaceable, rng) {
-    var dict = root.Dictionary;
+  function scatterWords(letters, settings, wanted, minLength, maxPlaceable, rng) {
     var placed = [];
-    if (!dict || !dict.byLength) return placed;
+    if (!root.Dictionary || !root.Dictionary.byLength) return placed;
     var guard = wanted * 8;
     while (placed.length < wanted && guard-- > 0) {
       var len = root.Util.randInt(rng, minLength, maxPlaceable);
-      var bucket = dict.byLength[len];
-      if (!bucket || !bucket.length) continue;
+      var bucket = wordsForLength(len, settings);
+      if (!bucket.length) continue;
       var word = bucket[Math.floor(rng() * bucket.length)];
       if (placed.indexOf(word) !== -1) continue;
       var free = freeCells(letters);
@@ -182,15 +200,15 @@
     } else if (s.fillMode === 'dictionary' && Math.min(s.maxWordLength, 8, rows * cols) >= s.minWordLength) {
       var maxPlaceable = Math.min(s.maxWordLength, 8, rows * cols);
       if (s.mode === 'any') {
-        seedWords = scatterWords(letters, Math.min(s.seedWords, rows * cols), s.minWordLength, maxPlaceable, r);
+        seedWords = scatterWords(letters, s, Math.min(s.seedWords, rows * cols), s.minWordLength, maxPlaceable, r);
       } else if (candidateWords(s, maxPlaceable).length) {
         var wanted = Math.min(s.seedWords, rows * cols);
         var guard = wanted * 6;
         while (seedWords.length < wanted && guard-- > 0) {
           // Сначала выбираем длину, потом слово: так на поле попадают и короткие слова.
           var len = root.Util.randInt(r, s.minWordLength, maxPlaceable);
-          var bucket = root.Dictionary.byLength[len];
-          if (!bucket || !bucket.length) continue;
+          var bucket = wordsForLength(len, s);
+          if (!bucket.length) continue;
           var word = bucket[Math.floor(r() * bucket.length)];
           if (seedWords.indexOf(word) !== -1) continue;
           if (tryPlaceWord(letters, neighbors, word, r)) seedWords.push(word);
@@ -206,11 +224,14 @@
   }
 
   /** Префиксное дерево словаря — нужно, чтобы быстро искать слова на поле. */
-  function buildTrie(words, minLength, maxLength) {
+  function buildTrie(words, minLength, maxLength, partOfSpeech) {
+    var settingsApi = root.Settings;
+    var restrict = !!(partOfSpeech && partOfSpeech !== 'any' && settingsApi);
     var rootNode = { w: false, c: Object.create(null) };
     for (var i = 0; i < words.length; i++) {
       var word = String(words[i]).toLowerCase();
       if (word.length < minLength || word.length > maxLength) continue;
+      if (restrict && !settingsApi.matchesPos(word, partOfSpeech)) continue;
       var node = rootNode;
       for (var j = 0; j < word.length; j++) {
         var ch = word.charAt(j);
@@ -268,8 +289,7 @@
     if (dict && dict.byLength) {
       var limit = Math.min(maxLength, dict.maxLength || maxLength);
       for (var len = minLength; len <= limit; len++) {
-        var bucket = dict.byLength[len];
-        if (!bucket) continue;
+        var bucket = wordsForLength(len, opts);
         for (var i = 0; i < bucket.length; i++) {
           if (canBuildWord(bucket[i], counts, reuse)) words.push(bucket[i]);
         }
@@ -280,6 +300,7 @@
 
   /**
    * Ищет все слова словаря, которые можно собрать на поле.
+   * options.partOfSpeech сужает поиск до выбранной части речи.
    * @returns {{words:string[], truncated:boolean, visits:number}}
    */
   function findAllWords(board, trie, options) {
@@ -292,6 +313,8 @@
     var maxLength = opts.maxLength || 12;
     if (!reuse && maxLength > total) maxLength = total;
     var visitLimit = opts.visitLimit || 600000;
+    var settingsApi = root.Settings;
+    var restrictPos = !!(opts.partOfSpeech && opts.partOfSpeech !== 'any' && settingsApi);
     var found = [];
     var seen = Object.create(null);
     var used = new Array(total);
@@ -304,8 +327,10 @@
       if (visits >= visitLimit) { truncated = true; return; }
       visits++;
       if (node.w && depth >= minLength && seen[prefix] !== true) {
-        seen[prefix] = true;
-        found.push(prefix);
+        if (!restrictPos || settingsApi.matchesPos(prefix, opts.partOfSpeech)) {
+          seen[prefix] = true;
+          found.push(prefix);
+        }
       }
       if (depth >= maxLength) return;
       used[cell] = true;
@@ -381,6 +406,16 @@
     }
     if (dict && !dict.has(value)) {
       return { ok: false, reason: 'unknown', message: 'Такого слова нет в словаре' };
+    }
+    // Часть речи выбрана в настройках: слова другой части речи в игре не принимаются.
+    var settingsApi = root.Settings;
+    if (opts.partOfSpeech && opts.partOfSpeech !== 'any' && settingsApi &&
+        typeof settingsApi.matchesPos === 'function' && !settingsApi.matchesPos(value, opts.partOfSpeech)) {
+      return {
+        ok: false,
+        reason: 'wrong-pos',
+        message: 'Сейчас в игре только ' + settingsApi.posShort(opts.partOfSpeech)
+      };
     }
     return { ok: true, word: value };
   }
