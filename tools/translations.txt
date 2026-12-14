@@ -2134,3 +2134,172 @@ spirit — дух
 soul — душа
 miracle — чудо
 dog — собака
+
+# Частотные слова и формы
+the — определённый артикль
+have — иметь
+was — был, была
+are — являетесь, являются
+know — знать
+get — получать
+well — хорошо, колодец
+yeah — да
+will — воля, буду
+got — получил
+let — позволять
+going — идущий
+okay — хорошо
+would — бы
+were — были
+had — имел
+been — был
+hey — эй
+could — мог бы
+something — что-то
+has — имеет
+way — путь, способ
+please — пожалуйста, радовать
+should — следует
+sorry — жаль, извините
+doing — выполнение
+thing — вещь
+anything — что угодно
+nothing — ничего
+sir — сэр
+must — должен
+everything — всё
+things — вещи
+long — длинный
+big — большой
+lot — множество, участок
+hello — привет
+fine — отличный, штраф
+wanted — хотел, разыскиваемый
+being — существо, бытие
+course — курс, направление
+left — левый, ушёл
+happened — произошло
+might — мощь, мог бы
+else — ещё, иначе
+talking — разговор
+found — нашёл, основывать
+getting — получение
+care — забота
+looking — ищущий
+dead — мёртвый
+mind — разум
+trying — пытающийся
+seen — увиденный
+miss — скучать, пропустить
+heard — слышал
+called — названный
+knew — знал
+bit — кусочек
+guess — догадка, угадывать
+matter — дело, вещество
+tonight — сегодня вечером
+saying — поговорка
+looks — внешность
+ago — тому назад
+killed — убил
+excuse — оправдание, извинять
+case — случай, футляр
+wants — хочет
+having — имеющий
+thinking — мышление
+working — работающий
+stuff — вещи, материал
+exactly — точно
+knows — знает
+whatever — что угодно
+taking — взятие
+times — разы, времена
+check — проверять, чек
+minutes — минуты
+deal — сделка
+means — средство, означает
+makes — делает
+asked — спросил
+making — создание
+dear — дорогой
+anyway — в любом случае
+fun — веселье
+shall — буду, будем
+waiting — ожидание
+started — начал
+supposed — предполагаемый
+hours — часы
+lady — дама
+anymore — больше
+gets — получает
+shot — выстрел, снимок
+trouble — неприятность
+brought — принёс
+wow — ух ты
+died — умер
+seems — кажется
+bye — пока
+telling — рассказ
+tried — попытался
+gun — оружие
+hurry — спешить
+months — месяцы
+needs — потребности
+clear — ясный
+lord — господин
+captain — капитан
+black — чёрный
+alive — живой
+feeling — чувство
+living — живущий, проживание
+ahead — впереди
+leaving — уход
+white — белый
+anybody — кто-нибудь
+small — маленький
+sounds — звуки
+poor — бедный
+red — красный
+cannot — не может
+asking — просьба
+glad — рад
+happens — происходит
+fast — быстрый
+laughing — смеющийся
+hang — висеть
+till — до
+others — другие
+sense — смысл, чувство
+master — мастер
+known — известный
+felt — чувствовал, войлок
+somewhere — где-то
+bet — пари
+longer — длиннее
+calling — призвание, звонок
+worked — работал
+looked — посмотрел
+careful — осторожный
+weeks — недели
+seeing — зрение, встреча
+ache — боль
+acid — кислота
+acre — акр
+afar — издалека
+airy — воздушный
+ajar — приоткрытый
+ally — союзник
+ants — муравьи
+apes — человекообразные обезьяны
+apex — вершина
+arch — арка
+area — площадь, область
+arid — засушливый
+axis — ось
+axle — ось колеса
+bait — приманка
+bald — лысый
+ball — мяч
+balm — бальзам
+bare — голый
+bark — кора, лай

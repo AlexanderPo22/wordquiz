@@ -82,7 +82,7 @@ function readTranslations() {
 
 /** Текст блока переводов: комментарий, объявление RU и разбор строки. */
 function buildBlock(pairs) {
-  const entries = pairs.map(function (pair) { return pair.word + '|' + pair.ru; });
+  const entries = pairs.map(function (pair) { return pair.word + '|' + pair.ru.replace(/ /g, '_'); });
   const chunks = [];
   for (let i = 0; i < entries.length; i += 6) {
     chunks.push("  '" + entries.slice(i, i + 6).join(' ') + " '");
@@ -99,7 +99,7 @@ function buildBlock(pairs) {
     '  for (var r = 0; r < ruPairs.length; r++) {',
     "    var ruPair = ruPairs[r].split('|');",
     '    if (ruPair.length !== 2 || !index[ruPair[0]]) continue;',
-    '    ru[ruPair[0]] = ruPair[1];',
+    "    ru[ruPair[0]] = ruPair[1].replace(/_/g, ' ');",
     '  }',
     ''
   ].join('\n') + '\n';

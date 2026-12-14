@@ -72,7 +72,6 @@
   --shadow-logo: none;
 
   /* Буквы игры — тот же шрифт с засечками: в нём i и l различимы ещё заметнее */
-  --letter-font: var(--paper-serif);
 }
 
 /* Тёмный вариант газеты: та же бумага, только ночной выпуск. */
@@ -686,7 +685,7 @@ body.paper {
   border: 1px solid var(--paper-rule-strong);
   background: var(--paper-sheet-2);
   box-shadow: none;
-  font-family: var(--paper-serif);
+  font-family: var(--letter-font);
   font-weight: 700;
   color: var(--paper-black);
 }
@@ -765,7 +764,7 @@ body.paper {
 }
 
 .paper-target .target-word {
-  font-family: var(--paper-display);
+  font-family: var(--letter-font);
   color: var(--paper-black);
   letter-spacing: 0.14em;
   text-transform: lowercase;
@@ -780,7 +779,7 @@ body.paper {
   border-radius: 0;
   border: 1px dashed var(--paper-rule-strong);
   background: var(--paper-sheet-2);
-  font-family: var(--paper-serif);
+  font-family: var(--letter-font);
   color: var(--paper-black);
 }
 
@@ -904,6 +903,36 @@ a.paper-link-main { color: var(--paper-accent); text-decoration: underline; }
 .paper-dialog .results-table th.num,
 .paper-dialog .results-table td.num { font-variant-numeric: tabular-nums; }
 
+.leaderboard {
+  width: 100%;
+  max-width: 640px;
+  margin: 20px auto 0;
+  border-collapse: collapse;
+}
+
+.leaderboard caption {
+  padding-bottom: 12px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.leaderboard th,
+.leaderboard td {
+  padding: 8px clamp(6px, 2vw, 14px);
+  border-bottom: 1px solid var(--paper-rule-strong);
+  text-align: left;
+}
+
+.leaderboard thead,
+.leaderboard tbody tr:nth-child(even) {
+  background: var(--paper-sheet-2);
+}
+
+.leaderboard tr > :last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ---------- Телефоны ---------- */
 
 @media (max-width: 620px) {
@@ -924,3 +953,10 @@ a.paper-link-main { color: var(--paper-accent); text-decoration: underline; }
     transition-duration: 0.001ms !important;
   }
 }
+
+.mode-links { justify-content: center; margin-top: 16px; }
+.mode-links a[aria-current="page"], .leaderboard tbody tr:target {
+  background: var(--paper-black);
+  color: var(--paper-sheet);
+}
+.leaderboard td:nth-child(2) { overflow-wrap: anywhere; }

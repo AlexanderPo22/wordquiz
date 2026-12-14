@@ -562,6 +562,7 @@
 
   /** Готовит раунд: и новое поле, и восстановленное ставятся одинаково. */
   function setupRound(settings, board, saved) {
+    if (window.Scores) window.Scores.setMode(settings.mode);
     state.settings = settings;
     state.board = board;
     state.path = saved ? saved.path.slice() : [];
@@ -670,6 +671,7 @@
     var totalText = total > 999 ? 'более чем 999' : String(total);
 
     els.overTitle.textContent = 'Раунд завершён';
+    if (window.Scores) window.Scores.offer(state.settings.mode, state.score);
     els.overSummary.innerHTML = [
       '<div>Очки: <b>' + state.score + '</b></div>',
       isFindMode()

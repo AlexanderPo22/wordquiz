@@ -48,7 +48,7 @@
      поэтому I и L (и их строчные i и l) нельзя перепутать. Первым идёт
      «морнилинный» запасной вариант: перечисленные семейства есть в Windows,
      macOS, Android и у Linux с типовыми шрифтами. */
-  --letter-font: "Segoe UI", "SF Pro Text", "Roboto", "Noto Sans", "Verdana", "DejaVu Sans", "Liberation Sans", "Arial", sans-serif;
+  --letter-font: Consolas, Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;
 }
 
 /* Тёмная тема: те же роли цветов, только значения темнее.
@@ -423,8 +423,8 @@ button:disabled { color: var(--muted-2); background: var(--surface-3); cursor: d
   border-radius: 12px;
   background: var(--card);
   box-shadow: var(--shadow);
-  font-size: clamp(13px, 3.2vw, 22px);
-  font-weight: 600;
+  font-size: clamp(16px, 4vw, 26px);
+  font-weight: 700;
   /* Буквы игры — строчные: заглавные I и L почти неразличимы, строчные i и l — нет.
      Шрифт — из семейств, где строчная l с хвостиком и точка у i. */
   text-transform: lowercase;
@@ -451,7 +451,7 @@ button:disabled { color: var(--muted-2); background: var(--surface-3); cursor: d
 
 /* Всё остальное на время выбора приглушено */
 .cell.blocked {
-  opacity: 0.45;
+  opacity: 0.65;
   cursor: default;
 }
 
@@ -1034,7 +1034,7 @@ button.primary:hover, .btn.primary:hover {
 
   /* Поле с буквами: зазор меньше, клетки и буквы крупнее. */
   .board { gap: 4px; }
-  .cell { font-size: clamp(15px, 5.4vw, 22px); }
+  .cell { font-size: clamp(16px, 5.4vw, 24px); }
 
   /* Показатели раунда компактнее: на 320px укладываются в две строки. */
   .scorebar { gap: 8px; }
@@ -1050,4 +1050,19 @@ button.primary:hover, .btn.primary:hover {
     max-height: 90dvh;
   }
   .results-table th, .results-table td { padding: 6px 4px; }
+}
+
+#score-entry { margin: 16px 0; overflow-wrap: anywhere; }
+#score-entry a { color: var(--ink); }
+#score-entry p { margin: 8px 0; }
+#score-entry .buttons { margin-bottom: 10px; }
+.score-form input {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 9px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
 }

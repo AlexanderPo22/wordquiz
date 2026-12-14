@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru" class="paper-bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблица лидеров — The Daily Word</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/newspaper.css">
+<script src="js/theme.js"></script>
+</head>
+<body class="paper">
+<main class="paper-sheet paper-sheet-game">
+  <header class="masthead masthead-compact">
+    <h1 class="masthead-title">Таблица лидеров</h1>
+    <p class="masthead-sub">The Daily Word</p>
+  </header>
+
+  <nav class="paper-bar" aria-label="Навигация">
+    <div class="buttons">
+      <a class="btn" href="index.html">Настройки</a>
+      <a class="btn" href="game.html">К игре</a>
+    </div>
+    <button type="button" class="theme-toggle" id="btn-theme" aria-label="Тёмная тема">
+      <span class="theme-toggle-icon" id="theme-icon" aria-hidden="true">☀️</span>
+      <span class="theme-toggle-text" id="theme-text">Тёмная тема</span>
+    </button>
+  </nav>
+
+  <nav class="buttons mode-links" aria-label="Режим игры">
+    <a class="btn" href="?mode=adjacent">Рядом</a>
+    <a class="btn" href="?mode=any">Любые</a>
+    <a class="btn" href="?mode=find">Найди слово</a>
+  </nav>
+  <table class="leaderboard">
+    <caption aria-live="polite">Загрузка…</caption>
+    <thead>
+      <tr><th scope="col">Место</th><th scope="col">Игрок</th><th scope="col">Очки</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</main>
+<script src="js/scores.js"></script>
+</body>
+</html>

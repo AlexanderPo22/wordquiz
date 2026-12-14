@@ -112,10 +112,21 @@ function readPos() {
   return map;
 }
 
-function collectWords() {
+function collectWords(pos) {
   const core = collectCore();
   const frequencies = readFrequencies();
   const extra = collectExtra(core, frequencies);
+  const known = new Set([...core, ...extra]);
+  const spelling = new Set((readLines(SPELLING) || []).map(line => line.trim()));
+  for (const [word, tags] of Array.from(pos)) {
+    if (!known.has(word) || !tags.includes('n')) continue;
+    const plural = /[^aeiou]y$/.test(word) ? word.slice(0, -1) + 'ies'
+      : word + (/(s|x|z|ch|sh)$/.test(word) ? 'es' : 's');
+    if (plural.length > MAX_LEN || known.has(plural) || BLOCK.has(plural) || !spelling.has(plural)) continue;
+    extra.push(plural);
+    known.add(plural);
+    pos.set(plural, 'n');
+  }
   const all = Array.from(core).concat(extra).sort(function (a, b) {
     return a.length - b.length || (a < b ? -1 : a > b ? 1 : 0);
   });
@@ -217,8 +228,8 @@ function render(words, pos) {
   ].join('\n');
 }
 
-const words = collectWords();
 const pos = readPos();
+const words = collectWords(pos);
 fs.writeFileSync(OUTPUT, render(words, pos), 'utf8');
 
 /*
